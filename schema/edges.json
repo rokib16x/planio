@@ -1,0 +1,1227 @@
+{
+  "activity_types": [
+    {
+      "name": "taskActivities",
+      "kind": "O2M",
+      "target": "task_activities",
+      "column": "activity_type_id"
+    },
+    {
+      "name": "workspaceActivities",
+      "kind": "O2M",
+      "target": "workspace_activities",
+      "column": "activity_type_id"
+    },
+    {
+      "name": "archivedTaskActivities",
+      "kind": "O2M",
+      "target": "archived_task_activities",
+      "column": "activity_type_id"
+    },
+    {
+      "name": "archivedWorkspaceActivities",
+      "kind": "O2M",
+      "target": "archived_workspace_activities",
+      "column": "activity_type_id"
+    }
+  ],
+  "archived_task_activities": [
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "activityType",
+      "kind": "M2O",
+      "target": "activity_types",
+      "column": "activity_type_id"
+    },
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "archivedTaskActivityTasks",
+      "kind": "O2M",
+      "target": "archived_task_activity_tasks",
+      "column": "archived_task_activity_id"
+    }
+  ],
+  "archived_task_activity_tasks": [
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "archivedTaskActivity",
+      "kind": "M2O",
+      "target": "archived_task_activities",
+      "column": "archived_task_activity_id"
+    }
+  ],
+  "archived_workspace_activities": [
+    {
+      "name": "activityType",
+      "kind": "M2O",
+      "target": "activity_types",
+      "column": "activity_type_id"
+    },
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "project",
+      "kind": "M2O",
+      "target": "projects",
+      "column": "project_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "archivedWorkspaceActivityTasks",
+      "kind": "O2M",
+      "target": "archived_workspace_activity_tasks",
+      "column": "archived_workspace_activity_id"
+    }
+  ],
+  "archived_workspace_activity_tasks": [
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "archivedWorkspaceActivity",
+      "kind": "M2O",
+      "target": "archived_workspace_activities",
+      "column": "archived_workspace_activity_id"
+    }
+  ],
+  "colors": [
+    {
+      "name": "projectBaseColors",
+      "kind": "O2M",
+      "target": "project_base_colors",
+      "column": "color_id"
+    },
+    {
+      "name": "projectLightColors",
+      "kind": "O2M",
+      "target": "project_light_colors",
+      "column": "color_id"
+    },
+    {
+      "name": "taskPriorities",
+      "kind": "O2M",
+      "target": "task_priorities",
+      "column": "color_id"
+    },
+    {
+      "name": "tags",
+      "kind": "O2M",
+      "target": "tags",
+      "column": "color_id"
+    }
+  ],
+  "deleted_project_tasks": [
+    {
+      "name": "project",
+      "kind": "M2O",
+      "target": "projects",
+      "column": "project_id"
+    },
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    }
+  ],
+  "deleted_task_activity_tasks": [
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    }
+  ],
+  "deleted_tasks": [
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    }
+  ],
+  "deleted_teammate_tasks": [
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    }
+  ],
+  "deleted_workspace_activity_tasks": [
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    }
+  ],
+  "favorite_projects": [
+    {
+      "name": "project",
+      "kind": "M2O",
+      "target": "projects",
+      "column": "project_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    }
+  ],
+  "favorite_workspaces": [
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    }
+  ],
+  "file_types": [
+    {
+      "name": "taskFiles",
+      "kind": "O2M",
+      "target": "task_files",
+      "column": "file_type_id"
+    }
+  ],
+  "icons": [
+    {
+      "name": "projectIcons",
+      "kind": "O2M",
+      "target": "project_icons",
+      "column": "icon_id"
+    }
+  ],
+  "project_base_colors": [
+    {
+      "name": "projects",
+      "kind": "O2M",
+      "target": "projects",
+      "column": "project_base_color_id"
+    },
+    {
+      "name": "color",
+      "kind": "M2O",
+      "target": "colors",
+      "column": "color_id"
+    }
+  ],
+  "project_icons": [
+    {
+      "name": "projects",
+      "kind": "O2M",
+      "target": "projects",
+      "column": "project_icon_id"
+    },
+    {
+      "name": "icon",
+      "kind": "M2O",
+      "target": "icons",
+      "column": "icon_id"
+    }
+  ],
+  "project_light_colors": [
+    {
+      "name": "projects",
+      "kind": "O2M",
+      "target": "projects",
+      "column": "project_light_color_id"
+    },
+    {
+      "name": "color",
+      "kind": "M2O",
+      "target": "colors",
+      "column": "color_id"
+    }
+  ],
+  "project_task_columns": [
+    {
+      "name": "project",
+      "kind": "M2O",
+      "target": "projects",
+      "column": "project_id"
+    },
+    {
+      "name": "taskColumn",
+      "kind": "M2O",
+      "target": "task_columns",
+      "column": "task_column_id"
+    }
+  ],
+  "project_task_list_status": [
+    {
+      "name": "project",
+      "kind": "M2O",
+      "target": "projects",
+      "column": "project_id"
+    },
+    {
+      "name": "taskListCompletedStatus",
+      "kind": "M2O",
+      "target": "task_list_completed_status",
+      "column": "task_list_completed_status_id"
+    },
+    {
+      "name": "taskListSortStatus",
+      "kind": "M2O",
+      "target": "task_list_sort_status",
+      "column": "task_list_sort_status_id"
+    }
+  ],
+  "project_task_sections": [
+    {
+      "name": "project",
+      "kind": "M2O",
+      "target": "projects",
+      "column": "project_id"
+    },
+    {
+      "name": "projectTasks",
+      "kind": "O2M",
+      "target": "project_tasks",
+      "column": "project_task_section_id"
+    }
+  ],
+  "project_tasks": [
+    {
+      "name": "project",
+      "kind": "M2O",
+      "target": "projects",
+      "column": "project_id"
+    },
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "projectTaskSection",
+      "kind": "M2O",
+      "target": "project_task_sections",
+      "column": "project_task_section_id"
+    }
+  ],
+  "project_teammates": [
+    {
+      "name": "project",
+      "kind": "M2O",
+      "target": "projects",
+      "column": "project_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    }
+  ],
+  "projects": [
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "projectBaseColor",
+      "kind": "M2O",
+      "target": "project_base_colors",
+      "column": "project_base_color_id"
+    },
+    {
+      "name": "projectLightColor",
+      "kind": "M2O",
+      "target": "project_light_colors",
+      "column": "project_light_color_id"
+    },
+    {
+      "name": "projectIcon",
+      "kind": "M2O",
+      "target": "project_icons",
+      "column": "project_icon_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "created_by"
+    },
+    {
+      "name": "projectTeammates",
+      "kind": "O2M",
+      "target": "project_teammates",
+      "column": "project_id"
+    },
+    {
+      "name": "favoriteProjects",
+      "kind": "O2M",
+      "target": "favorite_projects",
+      "column": "project_id"
+    },
+    {
+      "name": "projectTaskColumns",
+      "kind": "O2M",
+      "target": "project_task_columns",
+      "column": "project_id"
+    },
+    {
+      "name": "projectTaskListStatuses",
+      "kind": "O2M",
+      "target": "project_task_list_status",
+      "column": "project_id"
+    },
+    {
+      "name": "projectTaskSections",
+      "kind": "O2M",
+      "target": "project_task_sections",
+      "column": "project_id"
+    },
+    {
+      "name": "projectTasks",
+      "kind": "O2M",
+      "target": "project_tasks",
+      "column": "project_id"
+    },
+    {
+      "name": "taskFiles",
+      "kind": "O2M",
+      "target": "task_files",
+      "column": "project_id"
+    },
+    {
+      "name": "workspaceActivities",
+      "kind": "O2M",
+      "target": "workspace_activities",
+      "column": "project_id"
+    },
+    {
+      "name": "archivedWorkspaceActivities",
+      "kind": "O2M",
+      "target": "archived_workspace_activities",
+      "column": "project_id"
+    },
+    {
+      "name": "deletedProjectTasks",
+      "kind": "O2M",
+      "target": "deleted_project_tasks",
+      "column": "project_id"
+    }
+  ],
+  "tags": [
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "color",
+      "kind": "M2O",
+      "target": "colors",
+      "column": "color_id"
+    },
+    {
+      "name": "taskTags",
+      "kind": "O2M",
+      "target": "task_tags",
+      "column": "tag_id"
+    }
+  ],
+  "task_activities": [
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "activityType",
+      "kind": "M2O",
+      "target": "activity_types",
+      "column": "activity_type_id"
+    },
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "taskActivityTasks",
+      "kind": "O2M",
+      "target": "task_activity_tasks",
+      "column": "task_activity_id"
+    }
+  ],
+  "task_activity_tasks": [
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "taskActivity",
+      "kind": "M2O",
+      "target": "task_activities",
+      "column": "task_activity_id"
+    }
+  ],
+  "task_collaborators": [
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    }
+  ],
+  "task_columns": [
+    {
+      "name": "teammateTaskColumns",
+      "kind": "O2M",
+      "target": "teammate_task_columns",
+      "column": "task_column_id"
+    },
+    {
+      "name": "projectTaskColumns",
+      "kind": "O2M",
+      "target": "project_task_columns",
+      "column": "task_column_id"
+    }
+  ],
+  "task_feed_likes": [
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "feed",
+      "kind": "M2O",
+      "target": "task_feeds",
+      "column": "task_feed_id"
+    }
+  ],
+  "task_feeds": [
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "taskFeedLikes",
+      "kind": "O2M",
+      "target": "task_feed_likes",
+      "column": "task_feed_id"
+    },
+    {
+      "name": "taskFiles",
+      "kind": "O2M",
+      "target": "task_files",
+      "column": "task_feed_id"
+    }
+  ],
+  "task_files": [
+    {
+      "name": "project",
+      "kind": "M2O",
+      "target": "projects",
+      "column": "project_id"
+    },
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "taskFeed",
+      "kind": "M2O",
+      "target": "task_feeds",
+      "column": "task_feed_id"
+    },
+    {
+      "name": "fileType",
+      "kind": "M2O",
+      "target": "file_types",
+      "column": "file_type_id"
+    }
+  ],
+  "task_likes": [
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    }
+  ],
+  "task_list_completed_status": [
+    {
+      "name": "teammateTaskListStatuses",
+      "kind": "O2M",
+      "target": "teammate_task_list_status",
+      "column": "task_list_completed_status_id"
+    },
+    {
+      "name": "projectTaskListStatuses",
+      "kind": "O2M",
+      "target": "project_task_list_status",
+      "column": "task_list_completed_status_id"
+    }
+  ],
+  "task_list_sort_status": [
+    {
+      "name": "teammateTaskListStatuses",
+      "kind": "O2M",
+      "target": "teammate_task_list_status",
+      "column": "task_list_sort_status_id"
+    },
+    {
+      "name": "projectTaskListStatuses",
+      "kind": "O2M",
+      "target": "project_task_list_status",
+      "column": "task_list_sort_status_id"
+    }
+  ],
+  "task_priorities": [
+    {
+      "name": "color",
+      "kind": "M2O",
+      "target": "colors",
+      "column": "color_id"
+    },
+    {
+      "name": "tasks",
+      "kind": "O2M",
+      "target": "tasks",
+      "column": "task_priority_id"
+    }
+  ],
+  "task_sections": [],
+  "task_tags": [
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "tag",
+      "kind": "M2O",
+      "target": "tags",
+      "column": "tag_id"
+    }
+  ],
+  "tasks": [
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "assignee_id"
+    },
+    {
+      "name": "taskPriority",
+      "kind": "M2O",
+      "target": "task_priorities",
+      "column": "task_priority_id"
+    },
+    {
+      "name": "subTasks",
+      "kind": "O2M",
+      "target": "tasks",
+      "column": "task_parent_id"
+    },
+    {
+      "name": "parentTask",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_parent_id"
+    },
+    {
+      "name": "teammateTasks",
+      "kind": "O2M",
+      "target": "teammate_tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "projectTasks",
+      "kind": "O2M",
+      "target": "project_tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "taskLikes",
+      "kind": "O2M",
+      "target": "task_likes",
+      "column": "task_id"
+    },
+    {
+      "name": "taskTags",
+      "kind": "O2M",
+      "target": "task_tags",
+      "column": "task_id"
+    },
+    {
+      "name": "taskCollaborators",
+      "kind": "O2M",
+      "target": "task_collaborators",
+      "column": "task_id"
+    },
+    {
+      "name": "taskFeeds",
+      "kind": "O2M",
+      "target": "task_feeds",
+      "column": "task_id"
+    },
+    {
+      "name": "taskFeedLikes",
+      "kind": "O2M",
+      "target": "task_feed_likes",
+      "column": "task_id"
+    },
+    {
+      "name": "taskFiles",
+      "kind": "O2M",
+      "target": "task_files",
+      "column": "task_id"
+    },
+    {
+      "name": "deletedTasksRef",
+      "kind": "O2M",
+      "target": "deleted_tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "taskActivityTasks",
+      "kind": "O2M",
+      "target": "task_activity_tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "workspaceActivityTasks",
+      "kind": "O2M",
+      "target": "workspace_activity_tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "archivedTaskActivityTasks",
+      "kind": "O2M",
+      "target": "archived_task_activity_tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "archivedWorkspaceActivityTasks",
+      "kind": "O2M",
+      "target": "archived_workspace_activity_tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "deletedTeammateTasks",
+      "kind": "O2M",
+      "target": "deleted_teammate_tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "deletedProjectTasks",
+      "kind": "O2M",
+      "target": "deleted_project_tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "deletedTaskActivityTasks",
+      "kind": "O2M",
+      "target": "deleted_task_activity_tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "deletedWorkspaceActivityTasks",
+      "kind": "O2M",
+      "target": "deleted_workspace_activity_tasks",
+      "column": "task_id"
+    }
+  ],
+  "teammate_task_columns": [
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "taskColumn",
+      "kind": "M2O",
+      "target": "task_columns",
+      "column": "task_column_id"
+    }
+  ],
+  "teammate_task_list_status": [
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "taskListCompletedStatus",
+      "kind": "M2O",
+      "target": "task_list_completed_status",
+      "column": "task_list_completed_status_id"
+    },
+    {
+      "name": "taskListSortStatus",
+      "kind": "M2O",
+      "target": "task_list_sort_status",
+      "column": "task_list_sort_status_id"
+    }
+  ],
+  "teammate_task_sections": [
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "teammateTasks",
+      "kind": "O2M",
+      "target": "teammate_tasks",
+      "column": "teammate_task_section_id"
+    }
+  ],
+  "teammate_task_tab_status": [
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    }
+  ],
+  "teammate_tasks": [
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "teammateTaskSection",
+      "kind": "M2O",
+      "target": "teammate_task_sections",
+      "column": "teammate_task_section_id"
+    },
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    }
+  ],
+  "teammates": [
+    {
+      "name": "workspaces",
+      "kind": "O2M",
+      "target": "workspaces",
+      "column": "created_by"
+    },
+    {
+      "name": "projects",
+      "kind": "O2M",
+      "target": "projects",
+      "column": "created_by"
+    },
+    {
+      "name": "projectTeammates",
+      "kind": "O2M",
+      "target": "project_teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "workspaceTeammates",
+      "kind": "O2M",
+      "target": "workspace_teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "favoriteProjects",
+      "kind": "O2M",
+      "target": "favorite_projects",
+      "column": "teammate_id"
+    },
+    {
+      "name": "favoriteWorkspaces",
+      "kind": "O2M",
+      "target": "favorite_workspaces",
+      "column": "teammate_id"
+    },
+    {
+      "name": "teammateTaskTabStatuses",
+      "kind": "O2M",
+      "target": "teammate_task_tab_status",
+      "column": "teammate_id"
+    },
+    {
+      "name": "teammateTaskColumns",
+      "kind": "O2M",
+      "target": "teammate_task_columns",
+      "column": "teammate_id"
+    },
+    {
+      "name": "teammateTaskListStatuses",
+      "kind": "O2M",
+      "target": "teammate_task_list_status",
+      "column": "teammate_id"
+    },
+    {
+      "name": "teammateTaskSections",
+      "kind": "O2M",
+      "target": "teammate_task_sections",
+      "column": "teammate_id"
+    },
+    {
+      "name": "tasks",
+      "kind": "O2M",
+      "target": "tasks",
+      "column": "assignee_id"
+    },
+    {
+      "name": "teammateTasks",
+      "kind": "O2M",
+      "target": "teammate_tasks",
+      "column": "teammate_id"
+    },
+    {
+      "name": "taskLikes",
+      "kind": "O2M",
+      "target": "task_likes",
+      "column": "teammate_id"
+    },
+    {
+      "name": "taskCollaborators",
+      "kind": "O2M",
+      "target": "task_collaborators",
+      "column": "teammate_id"
+    },
+    {
+      "name": "taskFeeds",
+      "kind": "O2M",
+      "target": "task_feeds",
+      "column": "teammate_id"
+    },
+    {
+      "name": "taskFeedLikes",
+      "kind": "O2M",
+      "target": "task_feed_likes",
+      "column": "teammate_id"
+    },
+    {
+      "name": "taskActivities",
+      "kind": "O2M",
+      "target": "task_activities",
+      "column": "teammate_id"
+    },
+    {
+      "name": "workspaceActivities",
+      "kind": "O2M",
+      "target": "workspace_activities",
+      "column": "teammate_id"
+    },
+    {
+      "name": "archivedTaskActivities",
+      "kind": "O2M",
+      "target": "archived_task_activities",
+      "column": "teammate_id"
+    },
+    {
+      "name": "archivedWorkspaceActivities",
+      "kind": "O2M",
+      "target": "archived_workspace_activities",
+      "column": "teammate_id"
+    },
+    {
+      "name": "deletedTeammateTasks",
+      "kind": "O2M",
+      "target": "deleted_teammate_tasks",
+      "column": "teammate_id"
+    }
+  ],
+  "workspace_activities": [
+    {
+      "name": "activityType",
+      "kind": "M2O",
+      "target": "activity_types",
+      "column": "activity_type_id"
+    },
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "project",
+      "kind": "M2O",
+      "target": "projects",
+      "column": "project_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    },
+    {
+      "name": "workspaceActivityTasks",
+      "kind": "O2M",
+      "target": "workspace_activity_tasks",
+      "column": "workspace_activity_id"
+    }
+  ],
+  "workspace_activity_tasks": [
+    {
+      "name": "task",
+      "kind": "M2O",
+      "target": "tasks",
+      "column": "task_id"
+    },
+    {
+      "name": "workspaceActivity",
+      "kind": "M2O",
+      "target": "workspace_activities",
+      "column": "workspace_activity_id"
+    }
+  ],
+  "workspace_teammates": [
+    {
+      "name": "workspace",
+      "kind": "M2O",
+      "target": "workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "teammate_id"
+    }
+  ],
+  "workspaces": [
+    {
+      "name": "teammate",
+      "kind": "M2O",
+      "target": "teammates",
+      "column": "created_by"
+    },
+    {
+      "name": "projects",
+      "kind": "O2M",
+      "target": "projects",
+      "column": "workspace_id"
+    },
+    {
+      "name": "workspaceTeammates",
+      "kind": "O2M",
+      "target": "workspace_teammates",
+      "column": "workspace_id"
+    },
+    {
+      "name": "favoriteWorkspaces",
+      "kind": "O2M",
+      "target": "favorite_workspaces",
+      "column": "workspace_id"
+    },
+    {
+      "name": "teammateTaskTabStatuses",
+      "kind": "O2M",
+      "target": "teammate_task_tab_status",
+      "column": "workspace_id"
+    },
+    {
+      "name": "teammateTaskListStatuses",
+      "kind": "O2M",
+      "target": "teammate_task_list_status",
+      "column": "workspace_id"
+    },
+    {
+      "name": "teammateTaskSections",
+      "kind": "O2M",
+      "target": "teammate_task_sections",
+      "column": "workspace_id"
+    },
+    {
+      "name": "taskLikes",
+      "kind": "O2M",
+      "target": "task_likes",
+      "column": "workspace_id"
+    },
+    {
+      "name": "tags",
+      "kind": "O2M",
+      "target": "tags",
+      "column": "workspace_id"
+    },
+    {
+      "name": "teammateTaskColumns",
+      "kind": "O2M",
+      "target": "teammate_task_columns",
+      "column": "workspace_id"
+    },
+    {
+      "name": "teammateTasks",
+      "kind": "O2M",
+      "target": "teammate_tasks",
+      "column": "workspace_id"
+    },
+    {
+      "name": "deletedTasksRef",
+      "kind": "O2M",
+      "target": "deleted_tasks",
+      "column": "workspace_id"
+    },
+    {
+      "name": "workspaceActivities",
+      "kind": "O2M",
+      "target": "workspace_activities",
+      "column": "workspace_id"
+    },
+    {
+      "name": "taskActivities",
+      "kind": "O2M",
+      "target": "task_activities",
+      "column": "workspace_id"
+    },
+    {
+      "name": "archivedTaskActivities",
+      "kind": "O2M",
+      "target": "archived_task_activities",
+      "column": "workspace_id"
+    },
+    {
+      "name": "archivedWorkspaceActivities",
+      "kind": "O2M",
+      "target": "archived_workspace_activities",
+      "column": "workspace_id"
+    },
+    {
+      "name": "deletedTeammateTasks",
+      "kind": "O2M",
+      "target": "deleted_teammate_tasks",
+      "column": "workspace_id"
+    }
+  ]
+}

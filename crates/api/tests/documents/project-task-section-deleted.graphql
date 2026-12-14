@@ -1,0 +1,2 @@
+# crates/app/src/features/task/graphql.rs: PROJECT_TASK_SECTION_DELETED
+subscription ProjectTaskSectionDeleted($workspaceId: ID!, $requestId: String!) { projectTaskSectionDeleted(workspaceId: $workspaceId, requestId: $requestId) { id } }

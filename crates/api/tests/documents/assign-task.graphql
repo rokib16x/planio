@@ -1,0 +1,225 @@
+# crates/app/src/features/task_detail/graphql.rs: ASSIGN_TASK
+mutation AssignTask($input: AssignTaskInput!) {
+  assignTask(input: $input) {
+    teammateTask {
+      ...TeammateTaskFragment
+    }
+  }
+}
+fragment TeammateTaskFragment on TeammateTask {
+  id
+  taskId
+  teammateId
+  teammateTaskSectionId
+  position
+  task {
+    ...TaskFragment
+  }
+  workspaceId
+  createdAt
+  updatedAt
+}
+fragment TaskFragment on Task {
+  id
+  name
+  description
+  assigneeId
+  taskFeeds {
+    ...TaskFeedFragment
+  }
+  taskLikes {
+    ...TaskLikeFragment
+  }
+  taskFeedLikes {
+    ...TaskFeedLikeFragment
+  }
+  taskFiles {
+    ...TaskFileFragment
+  }
+  taskTags {
+    ...TaskTagFragment
+  }
+  taskCollaborators {
+    ...TaskCollaboratorFragment
+  }
+  subTasks {
+    ...SubTaskFragment
+  }
+  parentTask {
+    ...ParentTaskFragment
+  }
+  projectTasks {
+    id
+    taskId
+    projectId
+    projectTaskSectionId
+    position
+    project {
+      ...ProjectFragment
+    }
+    createdAt
+    updatedAt
+  }
+  isNew
+  taskParentId
+  position
+  completedAt
+  completed
+  taskPriorityId
+  dueDate
+  dueTime
+  createdBy
+  createdAt
+  updatedAt
+}
+fragment TaskFeedFragment on TaskFeed {
+  id
+  taskId
+  teammateId
+  description
+  isPinned
+  isFirst
+  createdAt
+  updatedAt
+}
+fragment TaskLikeFragment on TaskLike {
+  id
+  taskId
+  teammateId
+  workspaceId
+  createdAt
+  updatedAt
+}
+fragment TaskFeedLikeFragment on TaskFeedLike {
+  id
+  taskId
+  teammateId
+  taskFeedId
+  createdAt
+  updatedAt
+}
+fragment TaskFileFragment on TaskFile {
+  id
+  projectId
+  taskId
+  taskFeedId
+  name
+  src
+  fileTypeId
+  fileType {
+    ...FileTypeFragment
+  }
+  attached
+  createdAt
+  updatedAt
+}
+fragment FileTypeFragment on FileType {
+  id
+  name
+  typeCode
+  createdAt
+  updatedAt
+}
+fragment TaskTagFragment on TaskTag {
+  id
+  tagId
+  taskId
+  tag {
+    ...TagFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment TagFragment on Tag {
+  id
+  name
+  color {
+    ...ColorFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment ColorFragment on Color {
+  id
+  name
+  color
+  createdAt
+  updatedAt
+}
+fragment TaskCollaboratorFragment on TaskCollaborator {
+  id
+  taskId
+  teammateId
+  teammate {
+    ...TeammateFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment TeammateFragment on Teammate {
+  id
+  name
+  image
+  email
+  createdAt
+  updatedAt
+}
+fragment SubTaskFragment on Task {
+  id
+  name
+  assigneeId
+  isNew
+  taskParentId
+  position
+  completedAt
+  completed
+  taskPriorityId
+  dueDate
+  dueTime
+  createdBy
+  createdAt
+  updatedAt
+}
+fragment ParentTaskFragment on Task {
+  id
+  name
+  assigneeId
+  isNew
+  taskParentId
+  completedAt
+  completed
+  taskPriorityId
+  dueDate
+  dueTime
+  createdBy
+  createdAt
+  updatedAt
+}
+fragment ProjectFragment on Project {
+  id
+  name
+  projectBaseColorId
+  projectLightColorId
+  projectIconId
+  description
+  descriptionTitle
+  projectTeammates {
+    ...ProjectTeammateFragment
+  }
+  dueDate
+  createdBy
+  createdAt
+  updatedAt
+}
+fragment ProjectTeammateFragment on ProjectTeammate {
+  id
+  isOwner
+  role
+  projectId
+  teammateId
+  teammate {
+    ...TeammateFragment
+  }
+  createdAt
+  updatedAt
+}

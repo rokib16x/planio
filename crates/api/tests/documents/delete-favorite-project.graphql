@@ -1,0 +1,13 @@
+# crates/app/src/graphql.rs: DELETE_FAVORITE_PROJECT
+mutation DeleteFavoriteProject($input: DeleteFavoriteProjectInput!) {
+  deleteFavoriteProject(input: $input) {
+    ...FavoriteProjectFragment
+  }
+}
+fragment FavoriteProjectFragment on FavoriteProject {
+  id
+  projectId
+  teammateId
+  createdAt
+  updatedAt
+}

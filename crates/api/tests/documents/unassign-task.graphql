@@ -1,0 +1,6 @@
+# crates/app/src/features/task_detail/graphql.rs: UNASSIGN_TASK
+mutation UnassignTask($input: UnassignTaskInput!) {
+  unassignTask(input: $input) {
+    teammateTaskId
+  }
+}

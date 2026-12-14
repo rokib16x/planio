@@ -1,0 +1,54 @@
+# crates/app/src/features/task_detail/graphql.rs: TASK_FEED_DELETED
+subscription TaskFeedDeleted($workspaceId: ID!, $requestId: String!) {
+  taskFeedDeleted(workspaceId: $workspaceId, requestId: $requestId) {
+    taskFeed {
+      ...TaskFeedFragment
+    }
+    taskFiles {
+      ...TaskFileFragment
+    }
+    taskFeedLikes {
+      ...TaskFeedLikeFragment
+    }
+  }
+}
+fragment TaskFeedFragment on TaskFeed {
+  id
+  taskId
+  teammateId
+  description
+  isPinned
+  isFirst
+  createdAt
+  updatedAt
+}
+fragment TaskFileFragment on TaskFile {
+  id
+  projectId
+  taskId
+  taskFeedId
+  name
+  src
+  fileTypeId
+  fileType {
+    ...FileTypeFragment
+  }
+  attached
+  createdAt
+  updatedAt
+}
+fragment FileTypeFragment on FileType {
+  id
+  name
+  typeCode
+  createdAt
+  updatedAt
+}
+fragment TaskFeedLikeFragment on TaskFeedLike {
+  id
+  taskId
+  teammateId
+  taskFeedId
+  createdAt
+  updatedAt
+}

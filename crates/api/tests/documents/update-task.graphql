@@ -1,0 +1,6 @@
+# crates/app/src/features/task_detail/graphql.rs: UPDATE_TASK
+mutation UpdateTask($input: UpdateTaskInput!) {
+  updateTask(input: $input) {
+    id
+  }
+}

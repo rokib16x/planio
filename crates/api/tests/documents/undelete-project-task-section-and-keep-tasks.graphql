@@ -1,0 +1,7 @@
+# crates/app/src/features/task/graphql.rs: UNDELETE_PROJECT_TASK_SECTION_AND_KEEP_TASKS
+mutation UndeleteProjectTaskSectionAndKeepTasks($input: UndeleteProjectTaskSectionAndKeepTasksInput!) {
+  undeleteProjectTaskSectionAndKeepTasks(input: $input) {
+    projectTaskSection { id name projectId position createdAt updatedAt }
+    projectTaskIds
+  }
+}

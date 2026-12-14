@@ -1,0 +1,4 @@
+# crates/app/src/features/task/graphql.rs: UPDATE_PROJECT_TASK_SECTION
+mutation UpdateProjectTaskSection($input: UpdateProjectTaskSectionInput!) {
+  updateProjectTaskSection(input: $input) { id name projectId position createdAt updatedAt }
+}

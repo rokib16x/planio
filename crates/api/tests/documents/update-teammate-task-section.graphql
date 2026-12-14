@@ -1,0 +1,4 @@
+# crates/app/src/features/task/graphql.rs: UPDATE_TEAMMATE_TASK_SECTION
+mutation UpdateTeammateTaskSection($input: UpdateTeammateTaskSectionInput!) {
+  updateTeammateTaskSection(input: $input) { id name assigned teammateId position createdAt updatedAt }
+}

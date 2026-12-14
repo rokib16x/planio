@@ -1,0 +1,16 @@
+# crates/app/src/features/task_detail/graphql.rs: TASK_FEED_CREATED
+subscription TaskFeedCreated($workspaceId: ID!, $requestId: String!) {
+  taskFeedCreated(workspaceId: $workspaceId, requestId: $requestId) {
+    ...TaskFeedFragment
+  }
+}
+fragment TaskFeedFragment on TaskFeed {
+  id
+  taskId
+  teammateId
+  description
+  isPinned
+  isFirst
+  createdAt
+  updatedAt
+}

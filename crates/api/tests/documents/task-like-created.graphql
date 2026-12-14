@@ -1,0 +1,14 @@
+# crates/app/src/features/task_detail/graphql.rs: TASK_LIKE_CREATED
+subscription TaskLikeCreated($workspaceId: ID!, $requestId: String!) {
+  taskLikeCreated(workspaceId: $workspaceId, requestId: $requestId) {
+    ...TaskLikeFragment
+  }
+}
+fragment TaskLikeFragment on TaskLike {
+  id
+  taskId
+  teammateId
+  workspaceId
+  createdAt
+  updatedAt
+}

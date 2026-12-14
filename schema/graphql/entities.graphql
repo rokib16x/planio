@@ -1,0 +1,485 @@
+type ActivityType implements Node {
+  id: ID!
+  name: String!
+  typeCode: ActivityTypeCode!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ArchivedTaskActivity implements Node {
+  id: ID!
+  activityTypeId: ID!
+  activityType: ActivityType!
+  archivedTaskActivityTasks: [ArchivedTaskActivityTask!]!
+  teammateId: ID!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ArchivedTaskActivityTask implements Node {
+  id: ID!
+  archivedTaskActivityId: ID!
+  task: Task!
+  taskId: ID!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ArchivedWorkspaceActivity implements Node {
+  id: ID!
+  activityTypeId: ID!
+  activityType: ActivityType!
+  workspaceId: ID!
+  workspace: Workspace!
+  projectId: ID!
+  project: Project!
+  teammateId: ID!
+  teammate: Teammate!
+  archivedWorkspaceActivityTasks: [ArchivedWorkspaceActivityTask!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ArchivedWorkspaceActivityTask implements Node {
+  id: ID!
+  archivedWorkspaceActivityId: ID!
+  task: Task!
+  taskId: ID!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Color implements Node {
+  id: ID!
+  name: String!
+  color: String!
+  hex: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type DeletedTask implements Node {
+  id: ID!
+  taskId: ID!
+  task: Task!
+  workspaceId: ID!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type FavoriteProject implements Node {
+  id: ID!
+  projectId: ID!
+  project: Project!
+  teammateId: ID!
+  teammate: Teammate!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type FavoriteWorkspace implements Node {
+  id: ID!
+  workspaceId: ID!
+  workspace: Workspace!
+  teammateId: ID!
+  teammate: Teammate!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type FileType implements Node {
+  id: ID!
+  name: String!
+  typeCode: FileTypeCode!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Icon implements Node {
+  id: ID!
+  name: String!
+  icon: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Project implements Node {
+  id: ID!
+  workspaceId: ID!
+  projectBaseColorId: ID!
+  projectBaseColor: ProjectBaseColor!
+  projectLightColorId: ID!
+  projectLightColor: ProjectLightColor!
+  projectIconId: ID!
+  projectIcon: ProjectIcon!
+  createdBy: ID!
+  name: String!
+  projectTeammates: [ProjectTeammate!]!
+  teammateIds: [String!]! @deprecated(reason: "Use `projectTeammates` instead.")
+  description: Map!
+  descriptionTitle: String!
+  dueDate: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ProjectBaseColor implements Node {
+  id: ID!
+  color: Color!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ProjectIcon implements Node {
+  id: ID!
+  icon: Icon!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ProjectLightColor implements Node {
+  id: ID!
+  color: Color!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ProjectTask implements Node {
+  id: ID!
+  projectId: ID!
+  project: Project!
+  taskId: ID!
+  task: Task!
+  projectTaskSectionId: ID!
+  projectTaskSection: ProjectTaskSection!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ProjectTaskColumn implements Node {
+  id: ID!
+  projectId: ID!
+  project: Project!
+  taskColumnId: ID!
+  taskColumn: TaskColumn!
+  width: String!
+  disabled: Boolean!
+  customizable: Boolean!
+  order: Int!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ProjectTaskListStatus implements Node {
+  id: ID!
+  projectId: ID!
+  project: Project!
+  taskListCompletedStatusId: ID!
+  taskListCompletedStatus: TaskListCompletedStatus!
+  taskListSortStatusId: ID!
+  taskListSortStatus: TaskListSortStatus!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ProjectTaskSection implements Node {
+  id: ID!
+  projectId: ID!
+  project: Project!
+  name: String!
+  projectTasks: [ProjectTask!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type ProjectTeammate implements Node {
+  id: ID!
+  projectId: ID!
+  project: Project!
+  teammateId: ID!
+  teammate: Teammate!
+  role: String!
+  isOwner: Boolean!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Tag implements Node {
+  id: ID!
+  colorId: ID!
+  color: Color!
+  workspaceId: ID!
+  name: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Task implements Node {
+  id: ID!
+  name: String!
+  description: Map!
+  taskParentId: ID!
+  taskPriorityId: ID!
+  taskPriority: TaskPriority
+  assigneeId: ID!
+  createdBy: ID!
+  completed: Boolean!
+  completedAt: String!
+  isNew: Boolean!
+  dueDate: String!
+  dueTime: String!
+  subTasks: [Task!]!
+  parentTask: Task
+  taskFiles: [TaskFile!]!
+  taskFeeds: [TaskFeed!]!
+  taskFeedLikes: [TaskFeedLike!]!
+  taskLikes: [TaskLike!]!
+  taskCollaborators: [TaskCollaborator!]!
+  taskTags: [TaskTag!]!
+  projectTasks: [ProjectTask!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskActivity implements Node {
+  id: ID!
+  activityTypeId: ID!
+  activityType: ActivityType!
+  teammateId: ID!
+  taskActivityTasks: [TaskActivityTask!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskActivityTask implements Node {
+  id: ID!
+  taskActivityId: ID!
+  task: Task!
+  taskId: ID!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskCollaborator implements Node {
+  id: ID!
+  teammateId: ID!
+  taskId: ID!
+  teammate: Teammate!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskColumn implements Node {
+  id: ID!
+  name: String!
+  type: TaskColumnType
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskFeed implements Node {
+  id: ID!
+  teammateId: ID!
+  taskId: ID!
+  description: Map!
+  isFirst: Boolean!
+  isPinned: Boolean!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskFeedLike implements Node {
+  id: ID!
+  teammateId: ID!
+  taskId: ID!
+  taskFeedId: ID!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskFile implements Node {
+  id: ID!
+  name: String!
+  src: String!
+  taskId: ID!
+  task: Task!
+  projectId: ID!
+  taskFeedId: ID!
+  fileTypeId: ID!
+  fileType: FileType!
+  attached: Boolean!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskLike implements Node {
+  id: ID!
+  teammateId: ID!
+  workspaceId: ID!
+  taskId: ID!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskListCompletedStatus implements Node {
+  id: ID!
+  name: String!
+  statusCode: TaskListCompletedStatusCode
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskListSortStatus implements Node {
+  id: ID!
+  name: String!
+  statusCode: TaskListSortStatusCode
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskPriority implements Node {
+  id: ID!
+  name: String!
+  priorityType: TaskPriorityType!
+  colorId: ID!
+  color: Color!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskSection implements Node {
+  id: ID!
+  name: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TaskTag implements Node {
+  id: ID!
+  tagId: ID!
+  taskId: ID!
+  tag: Tag!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Teammate implements Node {
+  id: ID!
+  name: String!
+  image: String!
+  email: String!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TeammateTask implements Node {
+  id: ID!
+  teammateId: ID!
+  teammate: Teammate!
+  taskId: ID!
+  task: Task!
+  teammateTaskSectionId: ID!
+  teammateTaskSection: TeammateTaskSection!
+  workspaceId: ID!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TeammateTaskColumn implements Node {
+  id: ID!
+  teammateId: ID!
+  teammate: Teammate!
+  taskColumnId: ID!
+  taskColumn: TaskColumn!
+  width: String!
+  disabled: Boolean!
+  customizable: Boolean!
+  order: Int!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TeammateTaskListStatus implements Node {
+  id: ID!
+  workspaceId: ID!
+  workspace: Workspace!
+  teammateId: ID!
+  teammate: Teammate!
+  taskListCompletedStatusId: ID!
+  taskListCompletedStatus: TaskListCompletedStatus!
+  taskListSortStatusId: ID!
+  taskListSortStatus: TaskListSortStatus!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TeammateTaskSection implements Node {
+  id: ID!
+  workspaceId: ID!
+  workspace: Workspace!
+  teammateId: ID!
+  teammate: Teammate!
+  name: String!
+  teammateTasks: [TeammateTask!]!
+  assigned: Boolean!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type TeammateTaskTabStatus implements Node {
+  id: ID!
+  workspaceId: ID!
+  workspace: Workspace!
+  teammateId: ID!
+  teammate: Teammate!
+  statusCode: TeammateTaskTabStatusCode
+  createdAt: String!
+  updatedAt: String!
+}
+
+type Workspace implements Node {
+  id: ID!
+  createdBy: ID!
+  name: String!
+  description: Map!
+  projects: [Project!]!
+  workspaceTeammates: [WorkspaceTeammate!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type WorkspaceActivity implements Node {
+  id: ID!
+  activityTypeId: ID!
+  activityType: ActivityType!
+  workspaceId: ID!
+  workspace: Workspace!
+  projectId: ID!
+  project: Project!
+  teammateId: ID!
+  teammate: Teammate!
+  workspaceActivityTasks: [WorkspaceActivityTask!]!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type WorkspaceActivityTask implements Node {
+  id: ID!
+  workspaceActivityId: ID!
+  task: Task!
+  taskId: ID!
+  createdAt: String!
+  updatedAt: String!
+}
+
+type WorkspaceTeammate implements Node {
+  id: ID!
+  workspaceId: ID!
+  workspace: Workspace!
+  teammateId: ID!
+  teammate: Teammate!
+  role: String!
+  isOwner: Boolean!
+  createdAt: String!
+  updatedAt: String!
+}

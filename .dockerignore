@@ -1,0 +1,10 @@
+target/
+.claude/
+.git/
+.github/
+uploads/
+backups/
+.env
+node_modules/
+e2e/
+docs/screenshots/

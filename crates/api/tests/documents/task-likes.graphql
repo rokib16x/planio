@@ -1,0 +1,6 @@
+# Test-only document.
+query TaskLikes($where: TaskLikeWhereInput) {
+  taskLikes(where: $where) {
+    edges { node { id taskId teammateId workspaceId createdAt updatedAt } }
+  }
+}

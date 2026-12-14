@@ -1,0 +1,4 @@
+# Test-only document.
+mutation UpdateWorkspace($input: UpdateWorkspaceInput!) {
+  updateWorkspace(input: $input) { id name description createdBy createdAt updatedAt }
+}

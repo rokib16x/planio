@@ -1,0 +1,4 @@
+# Test-only document.
+mutation CreateDeletedTask($input: CreateDeletedTaskInput!) {
+  createDeletedTask(input: $input) { id taskId workspaceId task { id name } createdAt updatedAt }
+}

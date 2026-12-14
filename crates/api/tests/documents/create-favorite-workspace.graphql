@@ -1,0 +1,13 @@
+# crates/app/src/features/me/graphql.rs: CREATE_FAVORITE_WORKSPACE
+mutation CreateFavoriteWorkspace($input: CreateFavoriteWorkspaceInput!) {
+  createFavoriteWorkspace(input: $input) {
+    ...FavoriteWorkspaceFragment
+  }
+}
+fragment FavoriteWorkspaceFragment on FavoriteWorkspace {
+  id
+  workspaceId
+  teammateId
+  createdAt
+  updatedAt
+}

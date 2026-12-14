@@ -1,0 +1,298 @@
+# crates/app/src/features/inbox/graphql.rs: INBOX_ARCHIVE_PAGE
+query InboxArchivePage($workspaceId: ID!) {
+  archivedActivities(where: { workspaceId: $workspaceId }) {
+    ...ArchivedActivityFragment
+  }
+  archivedTaskActivities(where: { workspaceID: $workspaceId }) {
+    edges {
+      node {
+        ...ArchivedTaskActivityFragment
+      }
+    }
+  }
+  archivedWorkspaceActivities(where: { workspaceID: $workspaceId }) {
+    edges {
+      node {
+        ...ArchivedWorkspaceActivityFragment
+      }
+    }
+  }
+}
+fragment ArchivedActivityFragment on ArchivedActivity {
+  id
+  type
+  updatedAt
+}
+fragment ArchivedTaskActivityFragment on ArchivedTaskActivity {
+  id
+  teammateId
+  activityTypeId
+  activityType {
+    ...ActivityTypeFragment
+  }
+  archivedTaskActivityTasks {
+    ...ArchivedTaskActivityTaskFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment ArchivedTaskActivityTaskFragment on ArchivedTaskActivityTask {
+  id
+  archivedTaskActivityId
+  taskId
+  task {
+    ...TaskFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment ArchivedWorkspaceActivityFragment on ArchivedWorkspaceActivity {
+  id
+  activityType {
+    id
+    typeCode
+  }
+  activityTypeId
+  teammateId
+  teammate {
+    ...TeammateFragment
+  }
+  workspaceId
+  workspace {
+    ...WorkspaceFragment
+  }
+  projectId
+  project {
+    ...ProjectFragment
+  }
+  archivedWorkspaceActivityTasks {
+    ...ArchivedWorkspaceActivityTaskFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment ArchivedWorkspaceActivityTaskFragment on ArchivedWorkspaceActivityTask {
+  id
+  archivedWorkspaceActivityId
+  taskId
+  task {
+    ...TaskFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment TaskFragment on Task {
+  id
+  name
+  description
+  assigneeId
+  taskFeeds {
+    ...TaskFeedFragment
+  }
+  taskLikes {
+    ...TaskLikeFragment
+  }
+  taskFeedLikes {
+    ...TaskFeedLikeFragment
+  }
+  taskFiles {
+    ...TaskFileFragment
+  }
+  taskTags {
+    ...TaskTagFragment
+  }
+  taskCollaborators {
+    ...TaskCollaboratorFragment
+  }
+  subTasks {
+    ...SubTaskFragment
+  }
+  parentTask {
+    ...ParentTaskFragment
+  }
+  projectTasks {
+    id
+    taskId
+    projectId
+    projectTaskSectionId
+    project {
+      ...ProjectFragment
+    }
+    createdAt
+    updatedAt
+  }
+  isNew
+  taskParentId
+  completedAt
+  completed
+  taskPriorityId
+  dueDate
+  dueTime
+  createdBy
+  createdAt
+  updatedAt
+}
+fragment TaskFeedFragment on TaskFeed {
+  id
+  taskId
+  teammateId
+  description
+  isPinned
+  isFirst
+  createdAt
+  updatedAt
+}
+fragment TaskLikeFragment on TaskLike {
+  id
+  taskId
+  teammateId
+  workspaceId
+  createdAt
+  updatedAt
+}
+fragment TaskFeedLikeFragment on TaskFeedLike {
+  id
+  taskId
+  teammateId
+  taskFeedId
+  createdAt
+  updatedAt
+}
+fragment TaskFileFragment on TaskFile {
+  id
+  projectId
+  taskId
+  taskFeedId
+  name
+  src
+  fileTypeId
+  fileType {
+    ...FileTypeFragment
+  }
+  attached
+  createdAt
+  updatedAt
+}
+fragment FileTypeFragment on FileType {
+  id
+  name
+  typeCode
+  createdAt
+  updatedAt
+}
+fragment TaskTagFragment on TaskTag {
+  id
+  tagId
+  taskId
+  tag {
+    ...TagFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment TagFragment on Tag {
+  id
+  name
+  color {
+    ...ColorFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment ColorFragment on Color {
+  id
+  name
+  color
+  createdAt
+  updatedAt
+}
+fragment TaskCollaboratorFragment on TaskCollaborator {
+  id
+  taskId
+  teammateId
+  teammate {
+    ...TeammateFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment SubTaskFragment on Task {
+  id
+  name
+  assigneeId
+  isNew
+  taskParentId
+  completedAt
+  completed
+  taskPriorityId
+  dueDate
+  dueTime
+  createdBy
+  createdAt
+  updatedAt
+}
+fragment ParentTaskFragment on Task {
+  id
+  name
+  assigneeId
+  isNew
+  taskParentId
+  completedAt
+  completed
+  taskPriorityId
+  dueDate
+  dueTime
+  createdBy
+  createdAt
+  updatedAt
+}
+fragment ProjectFragment on Project {
+  id
+  name
+  projectBaseColorId
+  projectLightColorId
+  projectIconId
+  description
+  descriptionTitle
+  projectTeammates {
+    ...ProjectTeammateFragment
+  }
+  dueDate
+  createdBy
+  createdAt
+  updatedAt
+}
+fragment ProjectTeammateFragment on ProjectTeammate {
+  id
+  isOwner
+  role
+  projectId
+  teammateId
+  teammate {
+    ...TeammateFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment TeammateFragment on Teammate {
+  id
+  name
+  image
+  email
+  createdAt
+  updatedAt
+}
+fragment WorkspaceFragment on Workspace {
+  id
+  name
+  description
+  createdBy
+  createdAt
+  updatedAt
+}
+fragment ActivityTypeFragment on ActivityType {
+  id
+  typeCode
+  createdAt
+  updatedAt
+}

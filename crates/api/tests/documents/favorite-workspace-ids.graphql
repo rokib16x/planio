@@ -1,0 +1,4 @@
+# crates/app/src/graphql.rs: FAVORITE_WORKSPACE_IDS
+query FavoriteWorkspaceIds($teammateId: ID!, $workspaceId: ID) {
+  favoriteWorkspaceIds(teammateId: $teammateId, workspaceId: $workspaceId)
+}

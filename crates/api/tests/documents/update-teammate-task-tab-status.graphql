@@ -1,0 +1,4 @@
+# crates/app/src/features/task/graphql.rs: UPDATE_TEAMMATE_TASK_TAB_STATUS
+mutation UpdateTeammateTaskTabStatus($input: UpdateTeammateTaskTabStatusInput!) {
+  updateTeammateTaskTabStatus(input: $input) { id teammateId workspaceId statusCode createdAt updatedAt }
+}

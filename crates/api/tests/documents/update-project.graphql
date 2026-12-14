@@ -1,0 +1,42 @@
+# crates/app/src/features/project/graphql.rs: UPDATE_PROJECT
+mutation UpdateProject($input: UpdateProjectInput!) {
+  updateProject(input: $input) {
+    ...ProjectFragment
+  }
+}
+fragment ProjectFragment on Project {
+  id
+  name
+  projectBaseColorId
+  projectLightColorId
+  projectIconId
+  description
+  descriptionTitle
+  projectTeammates {
+    ...ProjectTeammateFragment
+  }
+  dueDate
+  createdBy
+  createdAt
+  updatedAt
+}
+fragment ProjectTeammateFragment on ProjectTeammate {
+  id
+  isOwner
+  role
+  projectId
+  teammateId
+  teammate {
+    ...TeammateFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment TeammateFragment on Teammate {
+  id
+  name
+  image
+  email
+  createdAt
+  updatedAt
+}

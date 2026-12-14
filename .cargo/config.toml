@@ -1,0 +1,5 @@
+# Leptos bakes the wasm bundle name into the server at compile time
+# (`option_env!("LEPTOS_OUTPUT_NAME")`). cargo-leptos sets it; this makes plain
+# `cargo build` / `cargo run -p planio-server` produce a working server too.
+[env]
+LEPTOS_OUTPUT_NAME = "planio"

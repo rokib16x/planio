@@ -1,0 +1,22 @@
+# crates/app/src/features/task/graphql.rs: UPDATE_TEAMMATE_TASK
+mutation UpdateTeammateTask($input: UpdateTeammateTaskInput!) { updateTeammateTask(input: $input) { ...TeammateTaskFragment } }
+fragment TeammateTaskFragment on TeammateTask {
+  id taskId teammateId teammateTaskSectionId workspaceId position createdAt updatedAt
+  task { ...TaskForListFragment projectTasks { id taskId projectId projectTaskSectionId position createdAt updatedAt } }
+}
+fragment TaskForListFragment on Task {
+  id name description assigneeId
+  taskFeeds { ...TaskFeedFragment }
+  taskLikes { ...TaskLikeFragment }
+  taskFiles { ...TaskFileFragment }
+  taskTags { ...TaskTagFragment }
+  subTasks { id name taskParentId isNew position }
+  isNew taskParentId completedAt completed taskPriorityId dueDate dueTime createdBy createdAt updatedAt position
+}
+fragment TaskFeedFragment on TaskFeed { id taskId teammateId description isPinned isFirst createdAt updatedAt }
+fragment TaskLikeFragment on TaskLike { id taskId teammateId workspaceId createdAt updatedAt }
+fragment TaskFileFragment on TaskFile { id projectId taskId taskFeedId name src fileTypeId fileType { ...FileTypeFragment } attached createdAt updatedAt }
+fragment FileTypeFragment on FileType { id name typeCode createdAt updatedAt }
+fragment TaskTagFragment on TaskTag { id tagId taskId tag { ...TagFragment } createdAt updatedAt }
+fragment TagFragment on Tag { id name color { ...ColorFragment } createdAt updatedAt }
+fragment ColorFragment on Color { id name color createdAt updatedAt }

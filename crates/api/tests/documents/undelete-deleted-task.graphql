@@ -1,0 +1,4 @@
+# Test-only document.
+mutation UndeleteDeletedTask($input: UndeleteDeletedTaskInput!) {
+  undeleteDeletedTask(input: $input) { id taskId }
+}

@@ -1,0 +1,20 @@
+name: planio
+services:
+  postgres:
+    image: postgres:18
+    # Room for parallel test databases and several app instances in dev.
+    command: ["postgres", "-c", "max_connections=400"]
+    environment:
+      POSTGRES_USER: planio
+      POSTGRES_PASSWORD: planio
+      POSTGRES_DB: planio
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U planio"]
+      interval: 2s
+      retries: 30
+volumes:
+  postgres-data:

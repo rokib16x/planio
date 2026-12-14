@@ -1,0 +1,176 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all --check
+      - run: cargo clippy -p planio-core -p planio-api -p planio-server -p planio-mcp --all-targets -- -D warnings
+      - run: cargo clippy -p planio-app --features ssr -- -D warnings
+      - run: cargo clippy -p planio-app --features hydrate --target wasm32-unknown-unknown -- -D warnings
+      - name: Shell scripts
+        run: for f in scripts/backup.sh scripts/perf/timings.sh; do bash -n "$f"; done
+
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: planio
+          POSTGRES_PASSWORD: planio
+          POSTGRES_DB: planio
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U planio" --health-interval 2s --health-retries 30
+    env:
+      PLANIO_TEST_DATABASE_URL: postgres://planio:planio@localhost:5432/
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo test -p planio-core -p planio-api -p planio-mcp -p planio-server
+      - run: cargo test -p planio-app --features ssr
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo install --locked cargo-leptos@0.3.12
+      # The release build (the server's GraphQL crate above all) peaks past the
+      # runner's memory, which kills the runner: add swap and build two crates
+      # at a time.
+      - name: Add swap
+        run: |
+          sudo swapoff -a
+          sudo rm -f /swapfile
+          sudo fallocate -l 12G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+      - run: cargo leptos build --release
+        env:
+          CARGO_BUILD_JOBS: 2
+
+  # Browser tests (e2e/): a release build against a seeded Postgres.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: planio
+          POSTGRES_PASSWORD: planio
+          POSTGRES_DB: planio
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U planio" --health-interval 2s --health-retries 30
+    env:
+      DATABASE_URL: postgres://planio:planio@localhost:5432/planio
+      AUTH_SECRET: ci-only-auth-secret-0123456789abcdef0123456789
+      LEPTOS_SITE_ADDR: 127.0.0.1:3502
+      LEPTOS_SITE_ROOT: target/site
+      LEPTOS_OUTPUT_NAME: planio
+      PLANIO_URL: http://127.0.0.1:3502
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo install --locked cargo-leptos@0.3.12
+      # The release build (the server's GraphQL crate above all) peaks past the
+      # runner's memory, which kills the runner: add swap and build two crates
+      # at a time.
+      - name: Add swap
+        run: |
+          sudo swapoff -a
+          sudo rm -f /swapfile
+          sudo fallocate -l 12G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+          free -h
+      - run: cargo leptos build --release
+        env:
+          CARGO_BUILD_JOBS: 2
+      - name: Seed
+        run: target/release/planio-server seed
+      - name: Start the server
+        run: |
+          nohup target/release/planio-server > server.log 2>&1 &
+          for i in $(seq 1 60); do
+            curl -fsS "$PLANIO_URL/readyz" && exit 0
+            sleep 1
+          done
+          cat server.log
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - name: Install Playwright
+        working-directory: e2e
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+      - name: Run the e2e tests
+        working-directory: e2e
+        run: npx playwright test
+      - if: failure()
+        run: cat server.log
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: e2e/playwright-report
+          retention-days: 7
+
+  # The production image builds (not pushed).
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The image runs the same release build: give the runner the same swap.
+      - name: Add swap
+        run: |
+          sudo swapoff -a
+          sudo rm -f /swapfile
+          sudo fallocate -l 12G /swapfile
+          sudo chmod 600 /swapfile
+          sudo mkswap /swapfile
+          sudo swapon /swapfile
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: planio:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Compose files are valid
+        run: |
+          POSTGRES_PASSWORD=x AUTH_SECRET=x docker compose -f docker-compose.prod.yml config --quiet
+          docker compose -f docker-compose.yml config --quiet

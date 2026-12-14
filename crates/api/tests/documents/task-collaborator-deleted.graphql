@@ -1,0 +1,6 @@
+# crates/app/src/features/task_detail/graphql.rs: TASK_COLLABORATOR_DELETED
+subscription TaskCollaboratorDeleted($workspaceId: ID!, $requestId: String!) {
+  taskCollaboratorDeleted(workspaceId: $workspaceId, requestId: $requestId) {
+    id
+  }
+}

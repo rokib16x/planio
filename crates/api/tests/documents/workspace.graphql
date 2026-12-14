@@ -1,0 +1,14 @@
+# crates/app/src/graphql.rs: WORKSPACE
+query Workspace($where: WorkspaceWhereInput!) {
+  workspace(where: $where) {
+    ...WorkspaceFragment
+  }
+}
+fragment WorkspaceFragment on Workspace {
+  id
+  name
+  description
+  createdBy
+  createdAt
+  updatedAt
+}

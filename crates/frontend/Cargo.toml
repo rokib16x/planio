@@ -1,0 +1,16 @@
+[package]
+name = "planio-frontend"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WebAssembly entry point that hydrates the Planio Leptos app."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+planio-app = { workspace = true, features = ["hydrate"] }
+leptos = { workspace = true, features = ["hydrate"] }
+wasm-bindgen.workspace = true
+console_error_panic_hook.workspace = true
+web-sys = { workspace = true, features = ["Window", "Document", "NodeList", "Node", "Element", "HtmlInputElement", "Event", "EventInit", "EventTarget"] }

@@ -1,0 +1,2 @@
+# crates/app/src/features/task/graphql.rs: DELETE_TEAMMATE_TASK_SECTION
+mutation DeleteTeammateTaskSection($input: DeleteTeammateTaskSectionInput!) { deleteTeammateTaskSection(input: $input) { id } }

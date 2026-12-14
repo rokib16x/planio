@@ -1,0 +1,40 @@
+[package]
+name = "planio-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Planio server: serves the Leptos app, the GraphQL API and auth endpoints."
+# `src/bin/planio-seed.rs` is a second binary; `cargo run -p planio-server` runs the server.
+default-run = "planio-server"
+
+[dependencies]
+planio-core = { workspace = true, features = ["server"] }
+planio-api.workspace = true
+planio-mcp.workspace = true
+planio-app = { workspace = true, features = ["ssr"] }
+leptos = { workspace = true, features = ["ssr"] }
+leptos_axum.workspace = true
+axum.workspace = true
+async-graphql.workspace = true
+async-graphql-axum.workspace = true
+tokio.workspace = true
+tower.workspace = true
+tower-http.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+dotenvy.workspace = true
+anyhow.workspace = true
+chrono.workspace = true
+sqlx.workspace = true
+serde_urlencoded = "0.7"
+ulid.workspace = true
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls"] }
+url = "2.5"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+zip = { version = "9.0.5", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+base64 = "0.22.1"
+jsonwebtoken = { workspace = true }

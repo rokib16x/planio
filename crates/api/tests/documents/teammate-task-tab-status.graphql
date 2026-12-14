@@ -1,0 +1,4 @@
+# crates/app/src/features/task/graphql.rs: TEAMMATE_TASK_TAB_STATUS
+query TeammateTaskTabStatus($where: TeammateTaskTabStatusWhereInput) {
+  teammateTaskTabStatus(where: $where) { id teammateId workspaceId statusCode createdAt updatedAt }
+}

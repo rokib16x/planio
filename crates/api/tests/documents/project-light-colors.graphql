@@ -1,0 +1,37 @@
+# crates/app/src/features/project/graphql.rs: PROJECT_LIGHT_COLORS
+query ProjectLightColors(
+  $after: Cursor
+  $before: Cursor
+  $first: Int
+  $last: Int
+  $where: ProjectLightColorWhereInput
+) {
+  projectLightColors(
+    after: $after
+    before: $before
+    first: $first
+    last: $last
+    where: $where
+  ) {
+    edges {
+      node {
+        ...ProjectLightColorFragment
+      }
+    }
+  }
+}
+fragment ProjectLightColorFragment on ProjectLightColor {
+  id
+  color {
+    ...ColorFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment ColorFragment on Color {
+  id
+  name
+  color
+  createdAt
+  updatedAt
+}

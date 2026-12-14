@@ -1,0 +1,26 @@
+# crates/app/src/features/project/graphql.rs: UPDATE_PROJECT_TEAMMATE
+mutation UpdateProjectTeammate($input: UpdateProjectTeammateInput!) {
+  updateProjectTeammate(input: $input) {
+    ...ProjectTeammateFragment
+  }
+}
+fragment ProjectTeammateFragment on ProjectTeammate {
+  id
+  isOwner
+  role
+  projectId
+  teammateId
+  teammate {
+    ...TeammateFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment TeammateFragment on Teammate {
+  id
+  name
+  image
+  email
+  createdAt
+  updatedAt
+}

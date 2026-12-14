@@ -1,0 +1,14 @@
+# crates/app/src/features/task_detail/graphql.rs: CREATE_TASK_LIKE
+mutation CreateTaskLike($input: CreateTaskLikeInput!) {
+  createTaskLike(input: $input) {
+    ...TaskLikeFragment
+  }
+}
+fragment TaskLikeFragment on TaskLike {
+  id
+  taskId
+  teammateId
+  workspaceId
+  createdAt
+  updatedAt
+}

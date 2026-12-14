@@ -1,0 +1,32 @@
+# crates/app/src/features/task_detail/graphql.rs: CREATE_TASK_TAG
+mutation CreateTaskTag($input: CreateTaskTagInput!) {
+  createTaskTag(input: $input) {
+    ...TaskTagFragment
+  }
+}
+fragment TaskTagFragment on TaskTag {
+  id
+  tagId
+  taskId
+  tag {
+    ...TagFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment TagFragment on Tag {
+  id
+  name
+  color {
+    ...ColorFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment ColorFragment on Color {
+  id
+  name
+  color
+  createdAt
+  updatedAt
+}

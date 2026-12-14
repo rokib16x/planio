@@ -1,0 +1,4 @@
+# crates/app/src/features/task/graphql.rs: TEAMMATE_TASK_SECTION_UPDATED
+subscription TeammateTaskSectionUpdated($teammateId: ID!, $workspaceId: ID!, $requestId: String!) {
+  teammateTaskSectionUpdated(teammateId: $teammateId, workspaceId: $workspaceId, requestId: $requestId) { id name assigned teammateId position createdAt updatedAt }
+}

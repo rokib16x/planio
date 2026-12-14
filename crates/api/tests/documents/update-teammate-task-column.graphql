@@ -1,0 +1,4 @@
+# crates/app/src/features/task/graphql.rs: UPDATE_TEAMMATE_TASK_COLUMN
+mutation UpdateTeammateTaskColumn($input: UpdateTeammateTaskColumnInput!) { updateTeammateTaskColumn(input: $input) { ...TeammateTaskColumnFragment } }
+fragment TeammateTaskColumnFragment on TeammateTaskColumn { id teammateId width disabled customizable order taskColumnId taskColumn { ...TaskColumnFragment } createdAt updatedAt }
+fragment TaskColumnFragment on TaskColumn { id name type createdAt updatedAt }

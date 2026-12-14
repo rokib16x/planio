@@ -1,0 +1,16 @@
+# crates/app/src/features/task_detail/graphql.rs: CREATE_TASK_FEED
+mutation CreateTaskFeed($input: CreateTaskFeedInput!) {
+  createTaskFeed(input: $input) {
+    ...TaskFeedFragment
+  }
+}
+fragment TaskFeedFragment on TaskFeed {
+  id
+  taskId
+  teammateId
+  description
+  isPinned
+  isFirst
+  createdAt
+  updatedAt
+}

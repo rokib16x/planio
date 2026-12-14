@@ -1,0 +1,4 @@
+Card ID,Card Name,Card URL,Card Description,Labels,Members,Due Date,Due Complete,List Name,Archived
+5f1a01,Design landing page,https://trello.com/c/a1,"Hero, pricing and FAQ",Design (purple),Alex Rivera,2026-12-01T17:00:00.000Z,false,In progress,false
+5f1a02,Write release notes,https://trello.com/c/a2,,"Docs (blue), Urgent (red)",Demo User,2026-12-05,true,Done,false
+5f1a03,Fix signup bug,https://trello.com/c/a3,Crash on empty email,Bug (red),Jordan Unknown,,false,Backlog,false

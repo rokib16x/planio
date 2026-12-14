@@ -1,0 +1,11 @@
+# crates/app/src/graphql.rs: ME
+query Me {
+  me {
+    id
+    email
+    image
+    name
+    createdAt
+    updatedAt
+  }
+}

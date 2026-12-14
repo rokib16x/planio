@@ -1,0 +1,13 @@
+# crates/app/src/features/me/graphql.rs: DELETE_FAVORITE_WORKSPACE
+mutation DeleteFavoriteWorkspace($input: DeleteFavoriteWorkspaceInput!) {
+  deleteFavoriteWorkspace(input: $input) {
+    ...FavoriteWorkspaceFragment
+  }
+}
+fragment FavoriteWorkspaceFragment on FavoriteWorkspace {
+  id
+  workspaceId
+  teammateId
+  createdAt
+  updatedAt
+}

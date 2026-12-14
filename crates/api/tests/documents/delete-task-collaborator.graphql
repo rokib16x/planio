@@ -1,0 +1,6 @@
+# crates/app/src/features/task_detail/graphql.rs: DELETE_TASK_COLLABORATOR
+mutation DeleteTaskCollaborator($input: DeleteTaskCollaboratorInput!) {
+  deleteTaskCollaborator(input: $input) {
+    id
+  }
+}

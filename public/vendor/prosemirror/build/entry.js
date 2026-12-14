@@ -1,0 +1,11 @@
+// Entry for public/vendor/prosemirror/prosemirror.js (see README.md).
+export * as model from 'prosemirror-model';
+export * as state from 'prosemirror-state';
+export * as view from 'prosemirror-view';
+export * as transform from 'prosemirror-transform';
+export * as commands from 'prosemirror-commands';
+export * as history from 'prosemirror-history';
+export * as inputrules from 'prosemirror-inputrules';
+export * as keymap from 'prosemirror-keymap';
+export * as schemaList from 'prosemirror-schema-list';
+export * as suggest from 'prosemirror-suggest';

@@ -1,0 +1,13 @@
+# crates/app/src/graphql.rs: CREATE_FAVORITE_PROJECT
+mutation CreateFavoriteProject($input: CreateFavoriteProjectInput!) {
+  createFavoriteProject(input: $input) {
+    ...FavoriteProjectFragment
+  }
+}
+fragment FavoriteProjectFragment on FavoriteProject {
+  id
+  projectId
+  teammateId
+  createdAt
+  updatedAt
+}

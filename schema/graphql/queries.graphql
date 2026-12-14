@@ -1,0 +1,94 @@
+extend type Query {
+  activityType(where: ActivityTypeWhereInput): ActivityType
+  activityTypes(after: Cursor, first: Int, before: Cursor, last: Int, where: ActivityTypeWhereInput): ActivityTypeConnection
+  archivedTaskActivity(where: ArchivedTaskActivityWhereInput): ArchivedTaskActivity
+  archivedTaskActivities(after: Cursor, first: Int, before: Cursor, last: Int, where: ArchivedTaskActivityWhereInput): ArchivedTaskActivityConnection
+  archivedTaskActivityTask(where: ArchivedTaskActivityTaskWhereInput): ArchivedTaskActivityTask
+  archivedTaskActivityTasks(after: Cursor, first: Int, before: Cursor, last: Int, where: ArchivedTaskActivityTaskWhereInput): ArchivedTaskActivityTaskConnection
+  archivedWorkspaceActivity(where: ArchivedWorkspaceActivityWhereInput): ArchivedWorkspaceActivity
+  archivedWorkspaceActivities(after: Cursor, first: Int, before: Cursor, last: Int, where: ArchivedWorkspaceActivityWhereInput): ArchivedWorkspaceActivityConnection
+  archivedWorkspaceActivityTask(where: ArchivedWorkspaceActivityTaskWhereInput): ArchivedWorkspaceActivityTask
+  archivedWorkspaceActivityTasks(after: Cursor, first: Int, before: Cursor, last: Int, where: ArchivedWorkspaceActivityTaskWhereInput): ArchivedWorkspaceActivityTaskConnection
+  color(id: ID!): Color
+  colors(after: Cursor, first: Int, before: Cursor, last: Int, where: ColorWhereInput): ColorConnection
+  deletedTask(where: DeletedTaskWhereInput): DeletedTask
+  deletedTasks(after: Cursor, first: Int, before: Cursor, last: Int, where: DeletedTaskWhereInput): DeletedTaskConnection
+  favoriteProject(where: FavoriteProjectWhereInput): FavoriteProject
+  favoriteProjects(after: Cursor, first: Int, before: Cursor, last: Int, where: FavoriteProjectWhereInput): FavoriteProjectConnection
+  favoriteWorkspace(where: FavoriteWorkspaceWhereInput): FavoriteWorkspace
+  favoriteWorkspaces(after: Cursor, first: Int, before: Cursor, last: Int, where: FavoriteWorkspaceWhereInput): FavoriteWorkspaceConnection
+  fileType(where: FileTypeWhereInput): FileType
+  fileTypes(after: Cursor, first: Int, before: Cursor, last: Int, where: FileTypeWhereInput): FileTypeConnection
+  icon(id: ID!): Icon
+  icons(after: Cursor, first: Int, before: Cursor, last: Int, where: IconWhereInput): IconConnection
+  project(where: ProjectWhereInput): Project
+  projects(after: Cursor, first: Int, before: Cursor, last: Int, where: ProjectWhereInput): ProjectConnection
+  projectBaseColor(where: ProjectBaseColorWhereInput): ProjectBaseColor
+  projectBaseColors(after: Cursor, first: Int, before: Cursor, last: Int, where: ProjectBaseColorWhereInput): ProjectBaseColorConnection
+  projectIcon(where: ProjectIconWhereInput): ProjectIcon
+  projectIcons(after: Cursor, first: Int, before: Cursor, last: Int, where: ProjectIconWhereInput): ProjectIconConnection
+  projectLightColor(where: ProjectLightColorWhereInput): ProjectLightColor
+  projectLightColors(after: Cursor, first: Int, before: Cursor, last: Int, where: ProjectLightColorWhereInput): ProjectLightColorConnection
+  projectTask(where: ProjectTaskWhereInput): ProjectTask
+  projectTasks(after: Cursor, first: Int, before: Cursor, last: Int, where: ProjectTaskWhereInput): ProjectTaskConnection
+  projectTaskColumn(where: ProjectTaskColumnWhereInput): ProjectTaskColumn
+  projectTaskColumns(after: Cursor, first: Int, before: Cursor, last: Int, where: ProjectTaskColumnWhereInput): ProjectTaskColumnConnection
+  projectTaskListStatus(where: ProjectTaskListStatusWhereInput): ProjectTaskListStatus
+  projectTaskListStatuses(after: Cursor, first: Int, before: Cursor, last: Int, where: ProjectTaskListStatusWhereInput): ProjectTaskListStatusConnection
+  projectTaskSection(where: ProjectTaskSectionWhereInput): ProjectTaskSection
+  projectTaskSections(after: Cursor, first: Int, before: Cursor, last: Int, where: ProjectTaskSectionWhereInput): ProjectTaskSectionConnection
+  projectTaskSectionsByTaskId(taskId: ID!, where: ProjectTaskSectionWhereInput): [ProjectTaskSection!]!
+  projectTeammate(where: ProjectTeammateWhereInput): ProjectTeammate
+  projectTeammates(after: Cursor, first: Int, before: Cursor, last: Int, where: ProjectTeammateWhereInput): ProjectTeammateConnection
+  tag(where: TagWhereInput): Tag
+  tags(after: Cursor, first: Int, before: Cursor, last: Int, where: TagWhereInput): TagConnection
+  task(where: TaskWhereInput): Task
+  tasks(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskWhereInput): TaskConnection
+  taskActivity(where: TaskActivityWhereInput): TaskActivity
+  taskActivities(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskActivityWhereInput): TaskActivityConnection
+  taskActivityTask(where: TaskActivityTaskWhereInput): TaskActivityTask
+  taskActivityTasks(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskActivityTaskWhereInput): TaskActivityTaskConnection
+  taskCollaborator(where: TaskCollaboratorWhereInput): TaskCollaborator
+  taskCollaborators(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskCollaboratorWhereInput): TaskCollaboratorConnection
+  taskColumn(where: TaskColumnWhereInput): TaskColumn
+  taskColumns(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskColumnWhereInput): TaskColumnConnection
+  taskFeed(where: TaskFeedWhereInput): TaskFeed
+  taskFeeds(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskFeedWhereInput): TaskFeedConnection
+  taskFeedLike(where: TaskFeedLikeWhereInput): TaskFeedLike
+  taskFeedLikes(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskFeedLikeWhereInput): TaskFeedLikeConnection
+  taskFile(where: TaskFileWhereInput): TaskFile
+  taskFiles(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskFileWhereInput): TaskFileConnection
+  taskLike(where: TaskLikeWhereInput): TaskLike
+  taskLikes(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskLikeWhereInput): TaskLikeConnection
+  taskListCompletedStatus(where: TaskListCompletedStatusWhereInput): TaskListCompletedStatus
+  taskListCompletedStatuses(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskListCompletedStatusWhereInput): TaskListCompletedStatusConnection
+  taskListSortStatus(where: TaskListSortStatusWhereInput): TaskListSortStatus
+  taskListSortStatuses(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskListSortStatusWhereInput): TaskListSortStatusConnection
+  taskPriority(where: TaskPriorityWhereInput): TaskPriority
+  taskPriorities(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskPriorityWhereInput): TaskPriorityConnection
+  taskSection(where: TaskSectionWhereInput): TaskSection
+  taskSections(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskSectionWhereInput): TaskSectionConnection
+  taskTag(where: TaskTagWhereInput): TaskTag
+  taskTags(after: Cursor, first: Int, before: Cursor, last: Int, where: TaskTagWhereInput): TaskTagConnection
+  teammate(id: ID!): Teammate
+  teammates(after: Cursor, first: Int, before: Cursor, last: Int, where: TeammateWhereInput): TeammateConnection
+  teammateTask(where: TeammateTaskWhereInput): TeammateTask
+  teammateTasks(after: Cursor, first: Int, before: Cursor, last: Int, where: TeammateTaskWhereInput): TeammateTaskConnection
+  tasksDueSoon(workspaceId: ID!, teammateId: ID!): [TeammateTask!]!
+  teammateTaskColumn(where: TeammateTaskColumnWhereInput): TeammateTaskColumn
+  teammateTaskColumns(after: Cursor, first: Int, before: Cursor, last: Int, where: TeammateTaskColumnWhereInput): TeammateTaskColumnConnection
+  teammateTaskListStatus(where: TeammateTaskListStatusWhereInput): TeammateTaskListStatus
+  teammateTaskListStatuses(after: Cursor, first: Int, before: Cursor, last: Int, where: TeammateTaskListStatusWhereInput): TeammateTaskListStatusConnection
+  teammateTaskSection(where: TeammateTaskSectionWhereInput): TeammateTaskSection
+  teammateTaskSections(after: Cursor, first: Int, before: Cursor, last: Int, where: TeammateTaskSectionWhereInput): TeammateTaskSectionConnection
+  teammateTaskTabStatus(where: TeammateTaskTabStatusWhereInput): TeammateTaskTabStatus
+  teammateTaskTabStatuses(after: Cursor, first: Int, before: Cursor, last: Int, where: TeammateTaskTabStatusWhereInput): TeammateTaskTabStatusConnection
+  workspace(where: WorkspaceWhereInput): Workspace
+  workspaces(after: Cursor, first: Int, before: Cursor, last: Int, where: WorkspaceWhereInput): WorkspaceConnection
+  workspaceActivity(where: WorkspaceActivityWhereInput): WorkspaceActivity
+  workspaceActivities(after: Cursor, first: Int, before: Cursor, last: Int, where: WorkspaceActivityWhereInput): WorkspaceActivityConnection
+  workspaceActivityTask(where: WorkspaceActivityTaskWhereInput): WorkspaceActivityTask
+  workspaceActivityTasks(after: Cursor, first: Int, before: Cursor, last: Int, where: WorkspaceActivityTaskWhereInput): WorkspaceActivityTaskConnection
+  workspaceTeammate(where: WorkspaceTeammateWhereInput): WorkspaceTeammate
+  workspaceTeammates(after: Cursor, first: Int, before: Cursor, last: Int, where: WorkspaceTeammateWhereInput): WorkspaceTeammateConnection
+}

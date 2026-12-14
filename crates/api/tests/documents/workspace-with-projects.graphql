@@ -1,0 +1,13 @@
+# Test-only document: a workspace with its projects and members.
+query WorkspaceWithProjects($where: WorkspaceWhereInput!) {
+  workspace(where: $where) {
+    id
+    name
+    description
+    createdBy
+    projects { id name workspaceId projectTeammates { id teammateId isOwner } createdAt updatedAt }
+    workspaceTeammates { id teammateId role isOwner teammate { id name email } }
+    createdAt
+    updatedAt
+  }
+}

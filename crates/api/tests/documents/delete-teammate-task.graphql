@@ -1,0 +1,13 @@
+# Test-only document.
+mutation DeleteTeammateTask($input: DeleteTeammateTaskInput!) {
+  deleteTeammateTask(input: $input) {
+    id
+    teammateId
+    taskId
+    teammateTaskSectionId
+    workspaceId
+    task { id name completed }
+    createdAt
+    updatedAt
+  }
+}

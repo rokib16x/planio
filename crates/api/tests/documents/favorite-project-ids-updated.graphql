@@ -1,0 +1,4 @@
+# crates/app/src/graphql.rs: FAVORITE_PROJECT_IDS_UPDATED
+subscription FavoriteProjectIdsUpdated($teammateId: ID!, $requestId: String!) {
+  favoriteProjectIdsUpdated(teammateId: $teammateId, requestId: $requestId)
+}

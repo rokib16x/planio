@@ -1,0 +1,4 @@
+Task ID,Created At,Completed At,Last Modified,Name,Section/Column,Assignee,Assignee Email,Start Date,Due Date,Tags,Notes,Projects,Parent task
+1201,2026-11-01,,2026-11-02,Plan offsite,Planning,Alex Rivera,alex.rivera@planio.dev,2026-12-01,2026-12-10,"Events,Team",Book a venue,Offsite,
+1202,2026-11-01,2026-11-03,2026-11-03,Book venue,Planning,Sam Taylor,sam.taylor@planio.dev,,2026-11-20,,,Offsite,Plan offsite
+1203,2026-11-02,,2026-11-02,Send invites,Comms,,,,,Team,Calendar invites for everyone,Offsite,

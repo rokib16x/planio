@@ -1,0 +1,9 @@
+# crates/app/src/features/task_detail/graphql.rs: TASK_UNASSIGNED
+subscription TaskUnassigned($workspaceId: ID!, $requestId: String!) {
+  taskUnassigned(workspaceId: $workspaceId, requestId: $requestId) {
+    task {
+      id
+    }
+    teammateTaskId
+  }
+}

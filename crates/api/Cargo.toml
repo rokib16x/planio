@@ -1,0 +1,22 @@
+[package]
+name = "planio-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Planio GraphQL API (queries, mutations, subscriptions)."
+
+[dependencies]
+planio-core = { workspace = true, features = ["server"] }
+async-graphql.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+tokio.workspace = true
+futures.workspace = true
+tracing.workspace = true
+sqlx.workspace = true
+# Optional invite emails (only used when SMTP_HOST is set).
+lettre = { version = "0.11.24", default-features = false, features = ["builder", "smtp-transport", "hostname", "tokio1-rustls", "ring", "webpki-roots"] }
+
+[dev-dependencies]
+zip = { version = "9.0.5", default-features = false, features = ["deflate-flate2-zlib-rs"] }

@@ -1,0 +1,51 @@
+# Fly.io deployment (docs/DEPLOY.md):
+#   fly launch --no-deploy --copy-config        # pick an app name and region
+#   fly postgres create && fly postgres attach <pg-app>    # sets DATABASE_URL
+#   fly storage create                          # Tigris bucket for uploads (sets AWS_* + BUCKET_NAME)
+#   fly secrets set AUTH_SECRET=$(openssl rand -hex 32) S3_BUCKET=<BUCKET_NAME> PUBLIC_URL=https://<app>.fly.dev
+#   fly deploy
+# Scale out with `fly scale count 2`: instances share sessions, rate limits,
+# jobs and live updates through Postgres.
+app = "planio"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  APP_ENV = "production"
+  LEPTOS_SITE_ADDR = "0.0.0.0:8080"
+  LOG_FORMAT = "json"
+  RUST_LOG = "planio=info,tower_http=info"
+  # Machines have no shared disk: keep media in Tigris (S3-compatible).
+  STORAGE_BACKEND = "s3"
+  S3_REGION = "auto"
+  S3_ENDPOINT = "https://fly.storage.tigris.dev"
+  DATABASE_MAX_CONNECTIONS = "10"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 800
+    hard_limit = 1000
+
+  [[http_service.checks]]
+    grace_period = "30s"
+    interval = "15s"
+    timeout = "5s"
+    method = "GET"
+    path = "/readyz"
+
+[deploy]
+  strategy = "rolling"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1

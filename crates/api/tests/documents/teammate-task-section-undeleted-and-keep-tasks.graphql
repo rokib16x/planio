@@ -1,0 +1,6 @@
+# crates/app/src/features/task/graphql.rs: TEAMMATE_TASK_SECTION_UNDELETED_AND_KEEP_TASKS
+subscription TeammateTaskSectionUndeletedAndKeepTasks($teammateId: ID!, $workspaceId: ID!, $requestId: String!) {
+  teammateTaskSectionUndeletedAndKeepTasks(teammateId: $teammateId, workspaceId: $workspaceId, requestId: $requestId) {
+    teammateTaskSection { id name assigned teammateId position createdAt updatedAt } teammateTaskIds
+  }
+}

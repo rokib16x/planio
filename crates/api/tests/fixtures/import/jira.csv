@@ -1,0 +1,4 @@
+Summary,Issue key,Issue id,Issue Type,Status,Priority,Assignee,Reporter,Created,Due Date,Description,Labels,Labels,Parent id,Comment,Comment
+Checkout flow,SHOP-1,10001,Epic,In Progress,High,alex.rivera@planio.dev,demo@planio.dev,01/Nov/26 9:00 AM,15/Dec/26 12:00 AM,The whole checkout,payments,web,,"02/Nov/26 10:00 AM;demo@planio.dev;Kickoff done","03/Nov/26 11:30 AM;Someone Else;Waiting on design"
+Card form validation,SHOP-2,10002,Sub-task,Done,Medium,Sam Taylor,demo@planio.dev,02/Nov/26 9:00 AM,,Validate card numbers,payments,,10001,,
+Receipt emails,SHOP-3,10003,Story,To Do,Low,,demo@planio.dev,03/Nov/26 9:00 AM,20/Dec/26 12:00 AM,,email,,,,

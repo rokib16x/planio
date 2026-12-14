@@ -1,0 +1,39 @@
+{
+  "id": "board1",
+  "name": "Website relaunch",
+  "lists": [
+    { "id": "list-todo", "name": "To do", "closed": false, "pos": 1 },
+    { "id": "list-doing", "name": "Doing", "closed": false, "pos": 2 },
+    { "id": "list-done", "name": "Done", "closed": false, "pos": 3 }
+  ],
+  "labels": [
+    { "id": "lab-copy", "name": "Copy", "color": "yellow" },
+    { "id": "lab-design", "name": "Design", "color": "purple" }
+  ],
+  "members": [
+    { "id": "mem-alex", "fullName": "Alex Rivera", "username": "alexr" },
+    { "id": "mem-pat", "fullName": "Pat Outside", "username": "pat" }
+  ],
+  "cards": [
+    { "id": "card-hero", "name": "Hero section", "desc": "New headline and image", "idList": "list-doing", "pos": 1,
+      "idLabels": ["lab-copy", "lab-design"], "idMembers": ["mem-alex"], "due": "2026-12-03T12:00:00.000Z", "dueComplete": false, "closed": false },
+    { "id": "card-nav", "name": "Navigation", "desc": "", "idList": "list-todo", "pos": 1,
+      "idLabels": ["lab-design"], "idMembers": ["mem-pat"], "closed": false },
+    { "id": "card-old", "name": "Old footer", "desc": "", "idList": "list-done", "pos": 1,
+      "idLabels": [], "idMembers": [], "dueComplete": true, "closed": false }
+  ],
+  "checklists": [
+    { "id": "cl1", "idCard": "card-hero", "name": "Steps", "pos": 1,
+      "checkItems": [ { "name": "Write headline", "state": "complete", "pos": 1 },
+                      { "name": "Pick image", "state": "incomplete", "pos": 2 } ] }
+  ],
+  "actions": [
+    { "id": "a2", "type": "commentCard", "date": "2026-11-10T10:00:00.000Z",
+      "data": { "text": "Second thought: bigger font", "card": { "id": "card-hero" } },
+      "memberCreator": { "fullName": "Pat Outside", "username": "pat" } },
+    { "id": "a1", "type": "commentCard", "date": "2026-11-09T10:00:00.000Z",
+      "data": { "text": "Looks great", "card": { "id": "card-hero" } },
+      "memberCreator": { "fullName": "Alex Rivera", "username": "alexr" } },
+    { "id": "a0", "type": "createCard", "date": "2026-11-01T10:00:00.000Z", "data": { "card": { "id": "card-hero" } } }
+  ]
+}

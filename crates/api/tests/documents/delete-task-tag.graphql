@@ -1,0 +1,6 @@
+# crates/app/src/features/task_detail/graphql.rs: DELETE_TASK_TAG
+mutation DeleteTaskTag($input: DeleteTaskTagInput!) {
+  deleteTaskTag(input: $input) {
+    id
+  }
+}

@@ -1,0 +1,14 @@
+# crates/app/src/graphql.rs: WORKSPACE_UPDATED
+subscription WorkspaceUpdated($id: ID!, $requestId: String!) {
+  workspaceUpdated(id: $id, requestId: $requestId) {
+    ...WorkspaceFragment
+  }
+}
+fragment WorkspaceFragment on Workspace {
+  id
+  name
+  description
+  createdBy
+  createdAt
+  updatedAt
+}

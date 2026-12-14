@@ -1,0 +1,37 @@
+# Test-only document: a teammate's tasks due soon, with their projects.
+query TasksDueSoon($workspaceId: ID!, $teammateId: ID!) {
+  tasksDueSoon(workspaceId: $workspaceId, teammateId: $teammateId) {
+    id
+    taskId
+    teammateId
+    teammateTaskSectionId
+    workspaceId
+    task {
+      id
+      name
+      description
+      assigneeId
+      projectTasks {
+        id
+        taskId
+        projectId
+        projectTaskSectionId
+        project { id name workspaceId projectBaseColorId projectLightColorId projectIconId }
+        createdAt
+        updatedAt
+      }
+      isNew
+      taskParentId
+      completedAt
+      completed
+      taskPriorityId
+      dueDate
+      dueTime
+      createdBy
+      createdAt
+      updatedAt
+    }
+    createdAt
+    updatedAt
+  }
+}

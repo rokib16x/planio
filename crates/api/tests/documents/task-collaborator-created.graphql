@@ -1,0 +1,24 @@
+# crates/app/src/features/task_detail/graphql.rs: TASK_COLLABORATOR_CREATED
+subscription TaskCollaboratorCreated($workspaceId: ID!, $requestId: String!) {
+  taskCollaboratorCreated(workspaceId: $workspaceId, requestId: $requestId) {
+    ...TaskCollaboratorFragment
+  }
+}
+fragment TaskCollaboratorFragment on TaskCollaborator {
+  id
+  taskId
+  teammateId
+  teammate {
+    ...TeammateFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment TeammateFragment on Teammate {
+  id
+  name
+  image
+  email
+  createdAt
+  updatedAt
+}

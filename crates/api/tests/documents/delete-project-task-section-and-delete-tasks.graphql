@@ -1,0 +1,8 @@
+# crates/app/src/features/task/graphql.rs: DELETE_PROJECT_TASK_SECTION_AND_DELETE_TASKS
+mutation DeleteProjectTaskSectionAndDeleteTasks($input: DeleteProjectTaskSectionAndDeleteTasksInput!) {
+  deleteProjectTaskSectionAndDeleteTasks(input: $input) {
+    projectTaskIds
+    projectTaskSection { id name projectId position createdAt updatedAt }
+    taskIds
+  }
+}

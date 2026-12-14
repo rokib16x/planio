@@ -1,0 +1,94 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/api", "crates/app", "crates/frontend", "crates/server", "crates/mcp"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+planio-core = { path = "crates/core", default-features = false }
+planio-api = { path = "crates/api" }
+planio-app = { path = "crates/app", default-features = false }
+planio-mcp = { path = "crates/mcp" }
+
+leptos = { version = "0.8.23" }
+leptos_router = { version = "0.8.17" }
+leptos_meta = { version = "0.8.7" }
+leptos_axum = { version = "0.8" }
+axum = { version = "0.8.9", features = ["ws", "macros", "multipart"] }
+async-graphql = { version = "7.2.1", features = ["chrono", "dataloader"] }
+async-graphql-axum = { version = "7.2.1" }
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls", "postgres", "chrono", "json", "macros", "migrate"] }
+tokio = { version = "1.54", features = ["full"] }
+tower = "0.5"
+tower-http = { version = "0.7.1", features = ["cors", "fs", "trace", "compression-gzip", "compression-br", "catch-panic"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+ulid = "1"
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+argon2 = "0.6.0"
+jsonwebtoken = { version = "12.0.0", features = ["rust_crypto"] }
+dotenvy = "0.15"
+futures = "0.3"
+wasm-bindgen = "0.2"
+console_error_panic_hook = "0.1"
+web-sys = "0.3"
+gloo-net = { version = "0.6", features = ["websocket"] }
+gloo-timers = { version = "0.3", features = ["futures"] }
+
+# Full debug info on Leptos code is enormous: each `view!` becomes a deeply
+# nested generic type, and debug info describes every one. That made a single
+# planio-app build ~10 GB and target/ grow past 60 GB. Line tables keep file:line
+# in panics and backtraces; dependencies get none.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# Test builds are throwaway: no incremental cache (it was ~12 GB of target/
+# after one `cargo test`), so a full test run stays far smaller on disk.
+[profile.test]
+incremental = false
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+
+# The browser bundle in `cargo leptos watch`. Unoptimized wasm is >100 MB and
+# runs many times slower than native, which makes the app feel laggy; light
+# optimization of our crates plus fully optimized dependencies (built once)
+# keeps rebuilds quick while making the bundle small and fast.
+[profile.wasm-dev]
+inherits = "dev"
+opt-level = 1
+debug = "line-tables-only"
+
+[profile.wasm-dev.package."*"]
+opt-level = 3
+
+[[workspace.metadata.leptos]]
+name = "planio"
+bin-package = "planio-server"
+bin-target = "planio-server"
+lib-package = "planio-frontend"
+site-root = "target/site"
+site-pkg-dir = "pkg"
+style-file = "style/main.css"
+assets-dir = "public"
+site-addr = "127.0.0.1:3000"
+reload-port = 3001
+browserquery = "defaults"
+bin-features = []
+lib-features = []
+lib-profile-release = "wasm-release"
+lib-profile-dev = "wasm-dev"

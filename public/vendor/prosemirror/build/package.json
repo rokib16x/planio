@@ -1,0 +1,23 @@
+{
+  "name": "planio-prosemirror-bundle",
+  "private": true,
+  "description": "Builds ../prosemirror.js (see ../README.md). Not part of the Rust build.",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --format=esm --minify --legal-comments=eof --target=es2020 --outfile=../prosemirror.js"
+  },
+  "dependencies": {
+    "prosemirror-commands": "1.7.1",
+    "prosemirror-history": "1.5.0",
+    "prosemirror-inputrules": "1.5.1",
+    "prosemirror-keymap": "1.2.3",
+    "prosemirror-model": "1.25.7",
+    "prosemirror-schema-list": "1.5.1",
+    "prosemirror-state": "1.4.4",
+    "prosemirror-suggest": "3.0.0",
+    "prosemirror-transform": "1.12.0",
+    "prosemirror-view": "1.41.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

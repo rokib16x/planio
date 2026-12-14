@@ -1,0 +1,14 @@
+# crates/app/src/features/task_detail/graphql.rs: DELETE_TASK_LIKE
+mutation DeleteTaskLike($input: DeleteTaskLikeInput!) {
+  deleteTaskLike(input: $input) {
+    ...TaskLikeFragment
+  }
+}
+fragment TaskLikeFragment on TaskLike {
+  id
+  taskId
+  teammateId
+  workspaceId
+  createdAt
+  updatedAt
+}

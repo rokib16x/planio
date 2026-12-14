@@ -1,0 +1,13 @@
+{
+  "name": "planio-e2e",
+  "private": true,
+  "description": "Playwright end-to-end tests for Planio (see e2e/README.md).",
+  "scripts": {
+    "test": "playwright test",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "24.10.1"
+  }
+}

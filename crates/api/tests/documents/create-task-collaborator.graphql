@@ -1,0 +1,24 @@
+# crates/app/src/features/task_detail/graphql.rs: CREATE_TASK_COLLABORATOR
+mutation CreateTaskCollaborator($input: CreateTaskCollaboratorInput!) {
+  createTaskCollaborator(input: $input) {
+    ...TaskCollaboratorFragment
+  }
+}
+fragment TaskCollaboratorFragment on TaskCollaborator {
+  id
+  taskId
+  teammateId
+  teammate {
+    ...TeammateFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment TeammateFragment on Teammate {
+  id
+  name
+  image
+  email
+  createdAt
+  updatedAt
+}

@@ -1,0 +1,4 @@
+# crates/app/src/features/task/graphql.rs: TEAMMATE_TASK_SECTION_DELETED
+subscription TeammateTaskSectionDeleted($teammateId: ID!, $workspaceId: ID!, $requestId: String!) {
+  teammateTaskSectionDeleted(teammateId: $teammateId, workspaceId: $workspaceId, requestId: $requestId) { id }
+}

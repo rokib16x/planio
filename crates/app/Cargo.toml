@@ -1,0 +1,37 @@
+[package]
+name = "planio-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Planio Leptos application: design system, pages and server functions."
+
+[dependencies]
+planio-core.workspace = true
+planio-api = { workspace = true, optional = true }
+async-graphql = { workspace = true, optional = true }
+leptos.workspace = true
+leptos_router.workspace = true
+leptos_meta.workspace = true
+leptos_axum = { workspace = true, optional = true }
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, optional = true }
+axum = { workspace = true, optional = true }
+tracing = { workspace = true, optional = true }
+web-sys = { workspace = true, features = ["HtmlElement", "HtmlInputElement", "HtmlTextAreaElement", "KeyboardEvent", "MouseEvent", "PointerEvent", "FocusEvent", "DragEvent", "DataTransfer", "Element", "DomRect", "Window", "Document", "Storage", "WebSocket", "MessageEvent", "CloseEvent", "Event", "EventTarget", "Location", "Crypto", "Node", "NodeList", "History", "BinaryType"] }
+js-sys = "0.3"
+send_wrapper = { version = "0.6", features = ["futures"] }
+wasm-bindgen.workspace = true
+gloo-net = { workspace = true, optional = true }
+gloo-timers = { workspace = true, optional = true }
+futures.workspace = true
+
+[features]
+default = []
+hydrate = ["leptos/hydrate", "dep:gloo-net", "dep:gloo-timers"]
+ssr = [
+  "leptos/ssr", "leptos_meta/ssr", "leptos_router/ssr", "dep:leptos_axum",
+  "planio-core/server", "dep:planio-api", "dep:async-graphql", "dep:tokio", "dep:axum", "dep:tracing",
+]

@@ -1,0 +1,37 @@
+# crates/app/src/features/project/graphql.rs: PROJECT_ICONS
+query ProjectIcons(
+  $after: Cursor
+  $before: Cursor
+  $first: Int
+  $last: Int
+  $where: ProjectIconWhereInput
+) {
+  projectIcons(
+    after: $after
+    before: $before
+    first: $first
+    last: $last
+    where: $where
+  ) {
+    edges {
+      node {
+        ...ProjectIconFragment
+      }
+    }
+  }
+}
+fragment ProjectIconFragment on ProjectIcon {
+  id
+  icon {
+    ...IconFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment IconFragment on Icon {
+  id
+  name
+  icon
+  createdAt
+  updatedAt
+}

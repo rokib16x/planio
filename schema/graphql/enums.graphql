@@ -1,0 +1,63 @@
+enum ActivityTypeCode {
+  TASK
+  WORKSPACE
+}
+
+enum FileTypeCode {
+  IMAGE
+  PDF
+  TEXT
+}
+
+enum TaskColumnType {
+  TASK_NAME
+  ASSIGNEE
+  DUE_DATE
+  PROJECT
+  PROJECTS
+  PRIORITY
+  TAGS
+  CUSTOM
+}
+
+enum TaskListCompletedStatusCode {
+  INCOMPLETE
+  COMPLETED
+  COMPLETED_TODAY
+  COMPLETED_YESTERDAY
+  COMPLETED_1_WEEK
+  COMPLETED_2_WEEKS
+  COMPLETED_3_WEEKS
+  ALL
+}
+
+enum TaskListSortStatusCode {
+  NONE
+  DUE_DATE
+  LIKES
+  ALPHABETICAL
+  PROJECT
+  ASSIGNEE
+  CREATION_TIME
+  PRIORITY
+}
+
+enum TaskPriorityType {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum TeammateTaskTabStatusCode {
+  LIST
+  BOARD
+  CALENDAR
+  FILES
+}
+
+"""What kind of work a task is (Planio: milestones and approvals)."""
+enum TaskKind {
+  TASK
+  MILESTONE
+  APPROVAL
+}

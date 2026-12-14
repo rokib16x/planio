@@ -1,0 +1,26 @@
+# Caddy in front of Planio (docker-compose.prod.yml): automatic HTTPS for
+# $PLANIO_DOMAIN (Let's Encrypt; a local CA for `localhost`), HTTP/3, and load
+# balancing over every `planio` container (`--scale planio=N`): instances share
+# sessions (JWT) and live updates (Postgres LISTEN/NOTIFY), so any instance can
+# serve any request, WebSockets included.
+
+{$PLANIO_DOMAIN:localhost} {
+	# Metrics stay inside the Docker network (scrape planio:8080/metrics).
+	@metrics path /metrics
+	respond @metrics 404
+
+	reverse_proxy {
+		dynamic a planio 8080 {
+			refresh 10s
+		}
+		lb_policy round_robin
+		lb_try_duration 5s
+		health_uri /healthz
+		health_interval 10s
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}

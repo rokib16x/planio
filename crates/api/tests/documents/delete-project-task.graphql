@@ -1,0 +1,6 @@
+# crates/app/src/features/task_detail/graphql.rs: DELETE_PROJECT_TASK
+mutation DeleteProjectTask($input: DeleteProjectTaskInput!) {
+  deleteProjectTask(input: $input) {
+    id
+  }
+}

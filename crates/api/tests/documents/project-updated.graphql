@@ -1,0 +1,42 @@
+# crates/app/src/graphql.rs: PROJECT_UPDATED
+subscription ProjectUpdated($workspaceId: ID!, $requestId: String!) {
+  projectUpdated(workspaceId: $workspaceId, requestId: $requestId) {
+    ...ProjectFragment
+  }
+}
+fragment ProjectFragment on Project {
+  id
+  name
+  projectBaseColorId
+  projectLightColorId
+  projectIconId
+  description
+  descriptionTitle
+  projectTeammates {
+    ...ProjectTeammateFragment
+  }
+  dueDate
+  createdBy
+  createdAt
+  updatedAt
+}
+fragment ProjectTeammateFragment on ProjectTeammate {
+  id
+  isOwner
+  role
+  projectId
+  teammateId
+  teammate {
+    ...TeammateFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment TeammateFragment on Teammate {
+  id
+  name
+  image
+  email
+  createdAt
+  updatedAt
+}

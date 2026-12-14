@@ -1,0 +1,14 @@
+# crates/app/src/features/task_detail/graphql.rs: TASK_FEED_LIKE_DELETED
+subscription TaskFeedLikeDeleted($workspaceId: ID!, $requestId: String!) {
+  taskFeedLikeDeleted(workspaceId: $workspaceId, requestId: $requestId) {
+    ...TaskFeedLikeFragment
+  }
+}
+fragment TaskFeedLikeFragment on TaskFeedLike {
+  id
+  taskId
+  teammateId
+  taskFeedId
+  createdAt
+  updatedAt
+}

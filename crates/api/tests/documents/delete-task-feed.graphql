@@ -1,0 +1,54 @@
+# crates/app/src/features/task_detail/graphql.rs: DELETE_TASK_FEED
+mutation DeleteTaskFeed($input: DeleteTaskFeedInput!) {
+  deleteTaskFeed(input: $input) {
+    taskFeed {
+      ...TaskFeedFragment
+    }
+    taskFeedLikes {
+      ...TaskFeedLikeFragment
+    }
+    taskFiles {
+      ...TaskFileFragment
+    }
+  }
+}
+fragment TaskFeedFragment on TaskFeed {
+  id
+  taskId
+  teammateId
+  description
+  isPinned
+  isFirst
+  createdAt
+  updatedAt
+}
+fragment TaskFeedLikeFragment on TaskFeedLike {
+  id
+  taskId
+  teammateId
+  taskFeedId
+  createdAt
+  updatedAt
+}
+fragment TaskFileFragment on TaskFile {
+  id
+  projectId
+  taskId
+  taskFeedId
+  name
+  src
+  fileTypeId
+  fileType {
+    ...FileTypeFragment
+  }
+  attached
+  createdAt
+  updatedAt
+}
+fragment FileTypeFragment on FileType {
+  id
+  name
+  typeCode
+  createdAt
+  updatedAt
+}

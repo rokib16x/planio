@@ -1,0 +1,7 @@
+# crates/app/src/features/me/graphql.rs: FAVORITE_WORKSPACE_IDS_UPDATED
+subscription FavoriteWorkspaceIdsUpdated(
+  $teammateId: ID!
+  $requestId: String!
+) {
+  favoriteWorkspaceIdsUpdated(teammateId: $teammateId, requestId: $requestId)
+}

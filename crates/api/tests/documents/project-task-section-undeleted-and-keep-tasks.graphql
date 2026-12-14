@@ -1,0 +1,6 @@
+# crates/app/src/features/task/graphql.rs: PROJECT_TASK_SECTION_UNDELETED_AND_KEEP_TASKS
+subscription ProjectTaskSectionUndeletedAndKeepTasks($workspaceId: ID!, $requestId: String!) {
+  projectTaskSectionUndeletedAndKeepTasks(workspaceId: $workspaceId, requestId: $requestId) {
+    projectTaskSection { id name projectId position createdAt updatedAt } projectTaskIds
+  }
+}

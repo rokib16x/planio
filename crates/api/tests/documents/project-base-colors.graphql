@@ -1,0 +1,37 @@
+# crates/app/src/graphql.rs: PROJECT_BASE_COLORS
+query ProjectBaseColors(
+  $after: Cursor
+  $before: Cursor
+  $first: Int
+  $last: Int
+  $where: ProjectBaseColorWhereInput
+) {
+  projectBaseColors(
+    after: $after
+    before: $before
+    first: $first
+    last: $last
+    where: $where
+  ) {
+    edges {
+      node {
+        ...ProjectBaseColorFragment
+      }
+    }
+  }
+}
+fragment ProjectBaseColorFragment on ProjectBaseColor {
+  id
+  color {
+    ...ColorFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment ColorFragment on Color {
+  id
+  name
+  color
+  createdAt
+  updatedAt
+}

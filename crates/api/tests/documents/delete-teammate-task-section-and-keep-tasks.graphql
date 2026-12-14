@@ -1,0 +1,8 @@
+# crates/app/src/features/task/graphql.rs: DELETE_TEAMMATE_TASK_SECTION_AND_KEEP_TASKS
+mutation DeleteTeammateTaskSectionAndKeepTasks($input: DeleteTeammateTaskSectionAndKeepTasksInput!) {
+  deleteTeammateTaskSectionAndKeepTasks(input: $input) {
+    teammateTaskIds
+    teammateTaskSection { id teammateId name assigned workspaceId position createdAt updatedAt }
+    keptTeammateTaskSection { id }
+  }
+}

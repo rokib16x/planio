@@ -1,0 +1,4 @@
+# crates/app/src/features/task/graphql.rs: PROJECT_TASK_SECTION_UPDATED
+subscription ProjectTaskSectionUpdated($workspaceId: ID!, $requestId: String!) {
+  projectTaskSectionUpdated(workspaceId: $workspaceId, requestId: $requestId) { id name projectId position createdAt updatedAt }
+}

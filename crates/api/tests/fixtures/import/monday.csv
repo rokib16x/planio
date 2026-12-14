@@ -1,0 +1,4 @@
+Item ID,Name,Group,Person,Status,Date,Tags,Notes,Parent Item ID
+9001,Q1 roadmap,Planning,Demo User,Working on it,2027-01-15,Roadmap,Draft the Q1 roadmap,
+9002,Customer interviews,Research,Alex Rivera,Done,2026-12-20,"Research, UX",,
+9003,Interview script,Research,,Stuck,,,,9002

@@ -1,0 +1,32 @@
+# crates/app/src/features/task_detail/graphql.rs: TASK_TAG_CREATED
+subscription TaskTagCreated($workspaceId: ID!, $requestId: String!) {
+  taskTagCreated(workspaceId: $workspaceId, requestId: $requestId) {
+    ...TaskTagFragment
+  }
+}
+fragment TaskTagFragment on TaskTag {
+  id
+  tagId
+  taskId
+  tag {
+    ...TagFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment TagFragment on Tag {
+  id
+  name
+  color {
+    ...ColorFragment
+  }
+  createdAt
+  updatedAt
+}
+fragment ColorFragment on Color {
+  id
+  name
+  color
+  createdAt
+  updatedAt
+}
